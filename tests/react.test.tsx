@@ -15,6 +15,7 @@ import {
   Spinner,
   Stack,
   Switch,
+  Table,
   Tabs,
   TextField,
 } from '../src/react';
@@ -316,5 +317,20 @@ describe('Button loading', () => {
       </Button>,
     );
     expect(screen.queryByTestId('icon')).toBeNull();
+  });
+});
+
+describe('Table', () => {
+  it('renders the table classes and modifiers', () => {
+    render(
+      <Table hover compact data-testid="t">
+        <tbody>
+          <tr>
+            <td>x</td>
+          </tr>
+        </tbody>
+      </Table>,
+    );
+    expect(screen.getByTestId('t')).toHaveClass('pds-table', 'pds-table--hover', 'pds-table--compact');
   });
 });
