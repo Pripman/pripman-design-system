@@ -1,0 +1,54 @@
+.pds-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--pds-color-fg);
+  font-size: var(--pds-font-size-sm);
+}
+
+.pds-table th,
+.pds-table td {
+  padding: var(--pds-space-2) var(--pds-space-3);
+  border-bottom: 1px solid var(--pds-color-border);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.pds-table th {
+  font-size: var(--pds-font-size-xs);
+  font-weight: var(--pds-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--pds-font-letter-spacing-wide);
+  color: var(--pds-color-fg-muted);
+}
+
+.pds-table tbody tr:last-child > td,
+.pds-table tbody tr:last-child > th {
+  border-bottom: 0;
+}
+
+.pds-table .pds-badge { white-space: nowrap; }
+
+/* Full-width group row, e.g. "Pull requests (1)". */
+.pds-table__group,
+.pds-table th.pds-table__group,
+.pds-table td.pds-table__group {
+  background: var(--pds-color-surface-sunken);
+  color: var(--pds-color-fg);
+}
+
+/* Narrow, non-wrapping cell for ids / numbers. */
+.pds-table .pds-table__num {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.pds-table--hover tbody tr:hover > td { background: var(--pds-color-surface-sunken); }
+
+.pds-table--compact th,
+.pds-table--compact td { padding: var(--pds-space-1) var(--pds-space-2); }
+
+/* Edge to edge inside a card body. */
+.pds-card__body:has(> .pds-table:only-child) { padding: 0; }

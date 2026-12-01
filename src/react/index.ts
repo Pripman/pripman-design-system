@@ -17,6 +17,7 @@ export {
   type ContentSwitcherItem,
 } from './ContentSwitcher';
 export { Tabs, type TabsProps, type TabItem } from './Tabs';
+export { Table, type TableProps } from './Table';
 export { Spinner, type SpinnerProps, type SpinnerSize } from './Spinner';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { DigitalDisplay, type DigitalDisplayProps } from './DigitalDisplay';
