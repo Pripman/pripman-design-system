@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, CardBody, Table } from '../../src/react';
+import { Badge, Card, CardBody, Table, TableEmptyCell } from '../../src/react';
 import { html } from '../html';
 
 const meta = {
@@ -77,6 +77,46 @@ export const Overflow: Story = {
         </Table>
       </CardBody>
     </Card>
+  ),
+};
+
+export const Stacked: Story = {
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' },
+    docs: {
+      description: {
+        story:
+          'Add `stack` (`.pds-table--stack`) to turn rows into compact cards at 40rem and below. Mark the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (`TableEmptyCell`); they are hidden when stacked. Resize the viewport to see it.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ maxWidth: 375 }}>
+      <Card>
+        <CardBody>
+          <Table stack hover>
+            <Cols />
+            <thead>
+              <tr><th>#</th><th>Title</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><th colSpan={3} className="pds-table__group">Pull requests (1)</th></tr>
+              <tr>
+                <td className="pds-table__num">18</td>
+                <td className="pds-table__title">Responsive table: stacked card layout on narrow screens so long titles wrap properly</td>
+                <td><Badge tone="info">Review</Badge></td>
+              </tr>
+              <tr><th colSpan={3} className="pds-table__group">Issues (1)</th></tr>
+              <tr>
+                <td className="pds-table__num">19</td>
+                <td className="pds-table__title">Dark theme polish</td>
+                <TableEmptyCell />
+              </tr>
+            </tbody>
+          </Table>
+        </CardBody>
+      </Card>
+    </div>
   ),
 };
 

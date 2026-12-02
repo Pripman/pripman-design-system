@@ -76,6 +76,9 @@ Button, Card (+ Header/Title/Body/Footer), TextField, TextArea, Select, Checkbox
 Tabs, Badge, Table, Spinner, DigitalDisplay, Stack. Every component exists as plain CSS classes. The React components only render those
 classes, so HTML and React output look identical.
 
+Tables: add `.pds-table--stack` (React: `<Table stack>`) to turn rows into compact cards at 40rem (640px) and below. Mark
+the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (React: `TableEmptyCell`).
+
 ## Development
 
 ```sh
