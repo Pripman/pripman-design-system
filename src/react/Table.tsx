@@ -1,4 +1,4 @@
-import { forwardRef, type TableHTMLAttributes } from 'react';
+import { forwardRef, type TableHTMLAttributes, type TdHTMLAttributes } from 'react';
 import { cx } from './cx';
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
@@ -6,17 +6,36 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   hover?: boolean;
   /** Tighter cell padding. */
   compact?: boolean;
+  /** Stacked card layout at 40rem and below. Mark the title cell with `pds-table__title`. */
+  stack?: boolean;
 }
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
-  { hover, compact, className, ...rest },
+  { hover, compact, stack, className, ...rest },
   ref,
 ) {
   return (
     <table
       ref={ref}
-      className={cx('pds-table', hover && 'pds-table--hover', compact && 'pds-table--compact', className)}
+      className={cx(
+        'pds-table',
+        hover && 'pds-table--hover',
+        compact && 'pds-table--compact',
+        stack && 'pds-table--stack',
+        className,
+      )}
       {...rest}
     />
   );
 });
+
+/** Placeholder-only cell (e.g. an em dash); hidden in the stacked layout. */
+export const TableEmptyCell = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLTableCellElement>>(
+  function TableEmptyCell({ className, children = '—', ...rest }, ref) {
+    return (
+      <td ref={ref} className={cx('pds-table__empty', className)} {...rest}>
+        {children}
+      </td>
+    );
+  },
+);

@@ -52,3 +52,53 @@
 
 /* Edge to edge inside a card body. */
 .pds-card__body:has(> .pds-table:only-child) { padding: 0; }
+
+/* Placeholder-only cell (e.g. an em dash); hidden in the stacked layout. */
+.pds-table .pds-table__empty { color: var(--pds-color-fg-muted); }
+
+/* Stacked card layout on narrow screens (opt-in). Mark the title cell with .pds-table__title. */
+@media (max-width: 40rem) {
+  .pds-table--stack,
+  .pds-table--stack tbody,
+  .pds-table--stack tr { display: block; }
+
+  .pds-table--stack thead,
+  .pds-table--stack colgroup { display: none; }
+
+  .pds-table--stack tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pds-space-1) var(--pds-space-2);
+    padding: var(--pds-space-2) var(--pds-space-3);
+    border-bottom: 1px solid var(--pds-color-border);
+  }
+
+  .pds-table--stack tbody tr:last-child { border-bottom: 0; }
+
+  .pds-table--stack tbody tr > td,
+  .pds-table--stack tbody tr > th {
+    display: block;
+    flex: none;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pds-table--stack tbody tr > .pds-table__empty { display: none; }
+
+  .pds-table--stack tbody tr > .pds-table__title {
+    flex: 1 1 calc(100% - 4.5rem);
+    min-width: 0;
+  }
+
+  .pds-table--stack tbody tr > .pds-table__group {
+    flex: 1 1 100%;
+    padding: var(--pds-space-2) var(--pds-space-3);
+  }
+
+  .pds-table--stack tbody tr:has(> .pds-table__group) {
+    padding: 0;
+    gap: 0;
+  }
+}

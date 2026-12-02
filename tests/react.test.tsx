@@ -16,6 +16,7 @@ import {
   Stack,
   Switch,
   Table,
+  TableEmptyCell,
   Tabs,
   TextField,
 } from '../src/react';
@@ -332,5 +333,33 @@ describe('Table', () => {
       </Table>,
     );
     expect(screen.getByTestId('t')).toHaveClass('pds-table', 'pds-table--hover', 'pds-table--compact');
+    expect(screen.getByTestId('t')).not.toHaveClass('pds-table--stack');
+  });
+
+  it('adds the stack modifier', () => {
+    render(
+      <Table stack data-testid="t">
+        <tbody>
+          <tr>
+            <td>x</td>
+          </tr>
+        </tbody>
+      </Table>,
+    );
+    expect(screen.getByTestId('t')).toHaveClass('pds-table', 'pds-table--stack');
+  });
+
+  it('renders an empty placeholder cell', () => {
+    render(
+      <table>
+        <tbody>
+          <tr>
+            <TableEmptyCell data-testid="e" />
+          </tr>
+        </tbody>
+      </table>,
+    );
+    expect(screen.getByTestId('e')).toHaveClass('pds-table__empty');
+    expect(screen.getByTestId('e')).toHaveTextContent('—');
   });
 });
