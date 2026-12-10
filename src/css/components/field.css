@@ -73,3 +73,73 @@ textarea.pds-input {
   background-repeat: no-repeat;
   cursor: pointer;
 }
+
+/* Stompbox-style LED select (CSS customizable select, Chromium 135+).
+   Browsers without support keep the native picker and the chevron above. */
+@supports (appearance: base-select) {
+  .pds-select,
+  .pds-select::picker(select) { appearance: base-select; }
+
+  /* Keep the chevron drawn by the background above. */
+  .pds-select::picker-icon { display: none; }
+
+  .pds-select::picker(select) {
+    box-sizing: border-box;
+    min-width: anchor-size(width);
+    margin: var(--pds-space-1) 0;
+    padding: var(--pds-space-1);
+    border: 1px solid var(--pds-color-border);
+    border-radius: var(--pds-radius-lg);
+    background: var(--pds-color-surface-raised);
+    color: var(--pds-color-fg);
+    box-shadow: var(--pds-shadow-md);
+  }
+
+  .pds-select option {
+    display: flex;
+    align-items: center;
+    gap: var(--pds-space-3);
+    min-height: var(--pds-size-control-md);
+    padding: 0 var(--pds-space-3);
+    border-radius: var(--pds-radius-md);
+    background: transparent;
+    color: inherit;
+    font-size: var(--pds-font-size-sm);
+    cursor: pointer;
+  }
+
+  .pds-select option:hover,
+  .pds-select option:focus-visible {
+    background: color-mix(in srgb, var(--pds-color-fg) 10%, transparent);
+  }
+
+  .pds-select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  /* The LED: a dark bezel around a red lens. Unlit by default. */
+  .pds-select option::checkmark {
+    content: "";
+    visibility: visible;
+    flex: none;
+    box-sizing: border-box;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    border: 2px solid var(--pds-color-neutral-800);
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), transparent 55%),
+      linear-gradient(145deg, var(--pds-color-red-800), var(--pds-color-red-900));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Lit: bright lens, highlight and outer glow. */
+  .pds-select option:checked::checkmark {
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.6), transparent 55%),
+      linear-gradient(145deg, var(--pds-color-red-300), var(--pds-color-red-500));
+    box-shadow: 0 0 8px 2px var(--pds-color-red-400), inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
