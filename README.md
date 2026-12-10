@@ -79,6 +79,9 @@ classes, so HTML and React output look identical.
 Tables: add `.pds-table--stack` (React: `<Table stack>`) to turn rows into compact cards at 40rem (640px) and below. Mark
 the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (React: `TableEmptyCell`).
 
+Select: in Chromium 135+ the open list uses a stompbox-style LED (lit on the selected option, unlit on the rest) instead of the
+native checkmark, via `appearance: base-select`. Other browsers fall back to the native picker.
+
 ## Development
 
 ```sh

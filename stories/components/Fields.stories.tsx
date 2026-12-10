@@ -42,6 +42,20 @@ export const SelectAndTextArea: Story = {
   ),
 };
 
+export const SelectLed: Story = {
+  name: 'Select (LED options)',
+  render: () => (
+    <Stack gap="5" style={{ maxWidth: 320 }}>
+      <Select label="Category (open it: Chromium 135+ shows the LED)" defaultValue="rent">
+        <option value="food">Food</option>
+        <option value="rent">Rent</option>
+        <option value="fun">Fun</option>
+        <option value="misc" disabled>Misc (disabled)</option>
+      </Select>
+    </Stack>
+  ),
+};
+
 export const PlainHTML: Story = {
   name: 'Plain HTML / CSS',
   ...html(`
