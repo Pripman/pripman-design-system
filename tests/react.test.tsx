@@ -336,6 +336,19 @@ describe('Table', () => {
     expect(screen.getByTestId('t')).not.toHaveClass('pds-table--stack');
   });
 
+  it('adds the actions modifier', () => {
+    render(
+      <Table actions data-testid="t">
+        <tbody>
+          <tr>
+            <td>x</td>
+          </tr>
+        </tbody>
+      </Table>,
+    );
+    expect(screen.getByTestId('t')).toHaveClass('pds-table', 'pds-table--actions');
+  });
+
   it('adds the stack modifier', () => {
     render(
       <Table stack data-testid="t">
