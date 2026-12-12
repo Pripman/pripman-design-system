@@ -56,6 +56,15 @@
 /* Placeholder-only cell (e.g. an em dash); hidden in the stacked layout. */
 .pds-table .pds-table__empty { color: var(--pds-color-fg-muted); }
 
+/* Actions column (opt-in): the last cell of each data row holds a kebab menu. */
+.pds-table--actions tr:not(:has(> .pds-table__group)) > :last-child {
+  width: 3.5rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  text-align: right;
+  vertical-align: middle;
+}
+
 /* Stacked card layout on narrow screens (opt-in). Mark the title cell with .pds-table__title. */
 @media (max-width: 40rem) {
   .pds-table--stack,
@@ -120,5 +129,27 @@
   .pds-table--stack tbody tr:has(> .pds-table__group) {
     padding: 0;
     gap: 0;
+  }
+
+  /* Actions: a kebab-only last cell is pinned to the card's top-right corner. */
+  .pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) {
+    position: relative;
+    padding-right: calc(var(--pds-size-control-md) + var(--pds-space-3));
+  }
+
+  .pds-table--actions tbody tr > td:last-child:has(> .pds-kebab:only-child) {
+    position: absolute;
+    top: var(--pds-space-1);
+    right: var(--pds-space-1);
+    width: auto;
+    text-align: right;
+  }
+
+  /* Fallback: any other last-cell content stays a normal full-width stacked item. */
+  .pds-table--actions tbody tr > td:last-child:not(:has(> .pds-kebab:only-child)) {
+    flex: 1 1 100%;
+    width: auto;
+    text-align: left;
+    white-space: normal;
   }
 }

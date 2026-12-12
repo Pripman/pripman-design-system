@@ -8,10 +8,12 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   compact?: boolean;
   /** Stacked card layout at 40rem and below. Mark the title cell with `pds-table__title`, and put `data-label="<column title>"` on every data cell to show its column title when stacked. */
   stack?: boolean;
+  /** The last cell of each data row is an actions column (e.g. a `KebabMenu`): narrow and right-aligned, and pinned to the card's top-right corner when stacked (kebab-only cells). Give the matching header cell a visually hidden label. */
+  actions?: boolean;
 }
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
-  { hover, compact, stack, className, ...rest },
+  { hover, compact, stack, actions, className, ...rest },
   ref,
 ) {
   return (
@@ -22,6 +24,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
         hover && 'pds-table--hover',
         compact && 'pds-table--compact',
         stack && 'pds-table--stack',
+        actions && 'pds-table--actions',
         className,
       )}
       {...rest}

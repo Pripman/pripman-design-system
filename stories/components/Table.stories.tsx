@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, CardBody, Table, TableEmptyCell } from '../../src/react';
+import { Badge, Card, CardBody, KebabMenu, Table, TableEmptyCell } from '../../src/react';
 import { html } from '../html';
 
 const meta = {
@@ -118,6 +118,116 @@ export const Stacked: Story = {
       </Card>
     </div>
   ),
+};
+
+const kebabItems = [{ label: 'Edit' }, { label: 'Delete', danger: true }];
+
+const ActionsCols = () => (
+  <colgroup>
+    <col style={{ width: '4rem' }} />
+    <col />
+    <col style={{ width: '8rem' }} />
+    <col style={{ width: '3.5rem' }} />
+  </colgroup>
+);
+
+export const Actions: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Add `actions` (`.pds-table--actions`) when the last column of each data row is a kebab menu. In the regular layout that column is narrow, right-aligned and vertically centred; give its header cell a visually hidden label (`.pds-visually-hidden`) for screen readers. Group rows are not affected.',
+      },
+    },
+  },
+  render: () => (
+    <Card>
+      <CardBody>
+        <Table actions hover>
+          <ActionsCols />
+          <thead>
+            <tr><th>#</th><th>Title</th><th>Status</th><th><span className="pds-visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td className="pds-table__num">12</td><td>Add table styles</td><td><Badge tone="success">Open</Badge></td><td><KebabMenu items={kebabItems} /></td></tr>
+            <tr><td className="pds-table__num">13</td><td>Fix switch knob</td><td><Badge>Closed</Badge></td><td><KebabMenu items={kebabItems} /></td></tr>
+          </tbody>
+        </Table>
+      </CardBody>
+    </Card>
+  ),
+};
+
+export const ActionsStacked: Story = {
+  name: 'Actions (stacked)',
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' },
+    docs: {
+      description: {
+        story:
+          'With `stack` too, a last cell that contains **only** a kebab is pinned to the top-right corner of the card, and the card reserves right padding so the title and labels never sit under it. If the last cell holds anything else (e.g. an inline delete confirmation with buttons), it is not pinned and renders as a normal full-width stacked item, as in the last row.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ maxWidth: 375, minHeight: 320 }}>
+      <Card>
+        <CardBody>
+          <Table stack actions>
+            <ActionsCols />
+            <thead>
+              <tr><th>#</th><th>Title</th><th>Status</th><th><span className="pds-visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="pds-table__num" data-label="#">12</td>
+                <td className="pds-table__title" data-label="Title">Add table styles</td>
+                <td data-label="Status"><Badge tone="success">Open</Badge></td>
+                <td><KebabMenu items={kebabItems} /></td>
+              </tr>
+              <tr>
+                <td className="pds-table__num" data-label="#">13</td>
+                <td className="pds-table__title" data-label="Title">Fallback: confirmation instead of a kebab</td>
+                <td data-label="Status"><Badge tone="danger">Delete?</Badge></td>
+                <td>
+                  <span>Delete this item? </span>
+                  <button type="button" className="pds-button pds-button--danger">Delete</button>{' '}
+                  <button type="button" className="pds-button">Cancel</button>
+                </td>
+              </tr>
+            </tbody>
+          </Table>
+        </CardBody>
+      </Card>
+    </div>
+  ),
+};
+
+export const ActionsPlainHTML: Story = {
+  name: 'Actions (plain HTML / CSS)',
+  ...html(`<table class="pds-table pds-table--stack pds-table--actions">
+  <colgroup><col style="width:4rem" /><col /><col style="width:3.5rem" /></colgroup>
+  <thead><tr><th>#</th><th>Title</th><th><span class="pds-visually-hidden">Actions</span></th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="pds-table__num" data-label="#">12</td>
+      <td class="pds-table__title" data-label="Title">Add table styles</td>
+      <td>
+        <div class="pds-kebab">
+          <button type="button" class="pds-button pds-button--ghost pds-button--icon pds-kebab__trigger"
+            aria-label="More actions" aria-haspopup="true"
+            onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+          </button>
+          <div class="pds-kebab__menu" hidden>
+            <button type="button" class="pds-kebab__item">Edit</button>
+            <button type="button" class="pds-kebab__item pds-kebab__item--danger">Delete</button>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>`),
 };
 
 export const PlainHTML: Story = {
