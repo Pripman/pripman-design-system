@@ -59,7 +59,7 @@
 /* Actions column (opt-in): the last cell of each data row holds a kebab menu. */
 .pds-table--actions { table-layout: auto; }
 
-/* width: 1% + nowrap makes the column shrink-to-fit its widest content. */
+/* width: 1% + nowrap makes a kebab-only column shrink to the kebab. */
 .pds-table--actions tr:not(:has(> .pds-table__group)) > :last-child {
   width: 1%;
   white-space: nowrap;
@@ -67,6 +67,25 @@
   text-align: right;
   vertical-align: middle;
 }
+
+/* If any row has other content in the last cell, the whole column fits that content
+   (a percentage width would size it to the narrowest content and wrap the buttons). */
+.pds-table--actions:has(tbody td:last-child > :not(.pds-kebab)) tr:not(:has(> .pds-table__group)) > :last-child {
+  width: max-content;
+}
+
+/* Other last-cell content (e.g. an inline confirmation) wraps normally instead of
+   forcing a wide column, and keeps a minimum width so it never collapses. */
+.pds-table--actions tr:not(:has(> .pds-table__group)) > td:last-child:not(:has(> .pds-kebab:only-child)) {
+  width: max-content;
+  min-width: 8rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  text-align: left;
+}
+
+/* The title column can't be squeezed into a vertical strip. */
+.pds-table--actions .pds-table__title { min-width: 6rem; }
 
 /* Stacked card layout on narrow screens (opt-in). Mark the title cell with .pds-table__title. */
 @media (max-width: 40rem) {

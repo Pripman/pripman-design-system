@@ -91,7 +91,7 @@ export const Stacked: Story = {
     },
   },
   render: () => (
-    <div style={{ maxWidth: 375 }}>
+    <div>
       <Card>
         <CardBody>
           <Table stack hover>
@@ -165,12 +165,12 @@ export const ActionsStacked: Story = {
     docs: {
       description: {
         story:
-          'With `stack` too, a last cell that contains **only** a kebab is pinned to the top-right corner of the card, and the card reserves right padding so the title and labels never sit under it. If the last cell holds anything else (e.g. an inline delete confirmation with buttons), it is not pinned and renders as a normal full-width stacked item, as in the last row.',
+          'With `stack` too, a last cell that contains **only** a kebab is pinned to the top-right corner of the card, and the card reserves right padding so the title and labels never sit under it. If the last cell holds anything else (e.g. an inline delete confirmation with buttons), it is not pinned and renders as a normal full-width stacked item, as in the last row. Group such non-kebab content in a wrapping row (e.g. `pds-stack pds-stack--row pds-stack--wrap`) so it wraps cleanly.',
       },
     },
   },
   render: () => (
-    <div style={{ maxWidth: 375, minHeight: 320 }}>
+    <div style={{ minHeight: 320 }}>
       <Card>
         <CardBody>
           <Table stack actions>
@@ -190,9 +190,13 @@ export const ActionsStacked: Story = {
                 <td className="pds-table__title" data-label="Title">Fallback: confirmation instead of a kebab</td>
                 <td data-label="Status"><Badge tone="danger">Delete?</Badge></td>
                 <td>
-                  <span>Delete this item? </span>
-                  <button type="button" className="pds-button pds-button--danger">Delete</button>{' '}
-                  <button type="button" className="pds-button">Cancel</button>
+                  <div className="pds-stack pds-stack--row pds-stack--wrap pds-stack--align-center" style={{ ['--pds-stack-gap' as string]: 'var(--pds-space-2)' }}>
+                    <span>Delete this item?</span>
+                    <div className="pds-stack pds-stack--row pds-stack--wrap" style={{ ['--pds-stack-gap' as string]: 'var(--pds-space-2)' }}>
+                      <button type="button" className="pds-button pds-button--danger">Delete</button>
+                      <button type="button" className="pds-button">Cancel</button>
+                    </div>
+                  </div>
                 </td>
               </tr>
             </tbody>
