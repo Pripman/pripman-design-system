@@ -107,6 +107,13 @@ describe('tokens', () => {
   it('only uses defined tokens in component CSS', () => {
     const defined = new Set(dist('tokens.css').match(/--pds-[\w-]+(?=:)/g));
     defined.add('--pds-stack-gap'); // component-level custom property with a fallback
+    defined.add('--pds-table-surface'); // set by cards, with a canvas fallback
+    defined.add('--pds-table-line'); // set by oak surfaces, with a fg-muted fallback
+    defined.add('--pds-table-radius'); // component-level custom property
+    defined.add('--pds-table-line-width'); // optional override, 2px fallback
+    defined.add('--pds-table-fg'); // set by oak surfaces, with fallbacks
+    defined.add('--pds-table-fg-muted');
+    defined.add('--pds-table-border');
     const cssDir = join(root, 'src', 'css');
     const files = ['base.css', ...readdirSync(join(cssDir, 'components')).map((f: string) => `components/${f}`)];
     const missing: string[] = [];

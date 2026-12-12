@@ -1,4 +1,5 @@
 .pds-card {
+  --pds-table-surface: var(--pds-color-surface);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--pds-color-border);
@@ -9,19 +10,27 @@
 }
 
 .pds-card--raised {
+  --pds-table-surface: var(--pds-color-surface-raised);
   background: var(--pds-color-surface-raised);
   border-color: transparent;
   box-shadow: var(--pds-shadow-md);
 }
 
 .pds-card--sunken {
+  --pds-table-surface: var(--pds-color-surface-sunken);
   background: var(--pds-color-surface-sunken);
   box-shadow: var(--pds-shadow-inset);
 }
 
-/* Oak panel: wood grain over oak, like the side panels on vintage audio gear. */
+/* Oak panel: oak with a soft sheen, like the side panels on vintage audio gear.
+   Tables on oak follow the oak text colour for text, labels and lines. */
 .pds-card--oak,
 .pds-surface-oak {
+  --pds-table-surface: var(--pds-color-surface-oak);
+  --pds-table-line: var(--pds-color-on-oak);
+  --pds-table-fg: var(--pds-color-on-oak);
+  --pds-table-fg-muted: var(--pds-color-on-oak);
+  --pds-table-border: var(--pds-color-border-oak);
   background-color: var(--pds-color-surface-oak);
   background-image: var(--pds-texture-oak);
   border-color: var(--pds-color-border-oak);
@@ -30,6 +39,11 @@
 }
 
 .pds-surface-oak-strong {
+  --pds-table-surface: var(--pds-color-surface-oak-strong);
+  --pds-table-line: var(--pds-color-on-oak-strong);
+  --pds-table-fg: var(--pds-color-on-oak-strong);
+  --pds-table-fg-muted: var(--pds-color-on-oak-strong);
+  --pds-table-border: var(--pds-color-border-oak);
   background-color: var(--pds-color-surface-oak-strong);
   background-image: var(--pds-texture-oak);
   color: var(--pds-color-on-oak-strong);
