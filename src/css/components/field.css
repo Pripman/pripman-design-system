@@ -80,6 +80,12 @@ textarea.pds-input {
   .pds-select,
   .pds-select::picker(select) { appearance: base-select; }
 
+  /* The closed select lays out like a button: centre the value vertically. */
+  .pds-select {
+    display: flex;
+    align-items: center;
+  }
+
   /* Keep the chevron drawn by the background above. */
   .pds-select::picker-icon { display: none; }
 
