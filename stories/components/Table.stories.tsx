@@ -86,7 +86,7 @@ export const Stacked: Story = {
     docs: {
       description: {
         story:
-          'Add `stack` (`.pds-table--stack`) to turn rows into compact cards at 40rem and below. Mark the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (`TableEmptyCell`); they are hidden when stacked. Resize the viewport to see it.',
+          'Add `stack` (`.pds-table--stack`) to turn rows into compact cards at 40rem and below. Mark the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (`TableEmptyCell`); they are hidden when stacked. Because `thead` is hidden when stacked, put `data-label="<column title>"` on every data cell (a plain attribute on `<td>`, also in plain HTML/CSS: `<td data-label="Status">`); it is shown as a label above the value, only in the stacked layout. The title cell then takes the full row and the other cells sit side by side below it. Resize the viewport to see it.',
       },
     },
   },
@@ -102,14 +102,14 @@ export const Stacked: Story = {
             <tbody>
               <tr><th colSpan={3} className="pds-table__group">Pull requests (1)</th></tr>
               <tr>
-                <td className="pds-table__num">18</td>
-                <td className="pds-table__title">Responsive table: stacked card layout on narrow screens so long titles wrap properly</td>
-                <td><Badge tone="info">Review</Badge></td>
+                <td className="pds-table__num" data-label="#">18</td>
+                <td className="pds-table__title" data-label="Title">Responsive table: stacked card layout on narrow screens so long titles wrap properly</td>
+                <td data-label="Status"><Badge tone="info">Review</Badge></td>
               </tr>
               <tr><th colSpan={3} className="pds-table__group">Issues (1)</th></tr>
               <tr>
-                <td className="pds-table__num">19</td>
-                <td className="pds-table__title">Dark theme polish</td>
+                <td className="pds-table__num" data-label="#">19</td>
+                <td className="pds-table__title" data-label="Title">Dark theme polish</td>
                 <TableEmptyCell />
               </tr>
             </tbody>

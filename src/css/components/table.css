@@ -92,6 +92,26 @@
     min-width: 0;
   }
 
+  /* Column title above the value, from data-label="<column title>". */
+  .pds-table--stack tbody tr > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--pds-space-1);
+    font-size: var(--pds-font-size-xs);
+    font-weight: var(--pds-font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: var(--pds-font-letter-spacing-wide);
+    color: var(--pds-color-fg-muted);
+  }
+
+  /* With labels the title takes the full row; the other cells sit side by side below it. */
+  .pds-table--stack tbody tr:has(> [data-label]) { align-items: flex-start; gap: var(--pds-space-2) var(--pds-space-4); }
+
+  .pds-table--stack tbody tr > .pds-table__title[data-label] {
+    flex: 1 1 100%;
+    order: -1;
+  }
+
   .pds-table--stack tbody tr > .pds-table__group {
     flex: 1 1 100%;
     padding: var(--pds-space-2) var(--pds-space-3);
