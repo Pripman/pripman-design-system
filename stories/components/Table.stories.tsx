@@ -127,7 +127,7 @@ const ActionsCols = () => (
     <col style={{ width: '4rem' }} />
     <col />
     <col style={{ width: '8rem' }} />
-    <col style={{ width: '3.5rem' }} />
+    <col />
   </colgroup>
 );
 
@@ -206,7 +206,7 @@ export const ActionsStacked: Story = {
 export const ActionsPlainHTML: Story = {
   name: 'Actions (plain HTML / CSS)',
   ...html(`<table class="pds-table pds-table--stack pds-table--actions">
-  <colgroup><col style="width:4rem" /><col /><col style="width:3.5rem" /></colgroup>
+  <colgroup><col style="width:4rem" /><col /><col /></colgroup>
   <thead><tr><th>#</th><th>Title</th><th><span class="pds-visually-hidden">Actions</span></th></tr></thead>
   <tbody>
     <tr>
