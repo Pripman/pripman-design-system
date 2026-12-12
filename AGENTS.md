@@ -6,3 +6,7 @@ This package is published to npm, so **every change to the design system must be
 
 - Update `version` in `package.json` **and** the two matching `version` fields at the top of `package-lock.json`.
 - Follow semver: patch for fixes, minor for new components/features (while on 0.x), major for breaking changes.
+
+## Releasing
+
+Releases are automatic: bump the version in the PR (as above) and merging to `main` publishes it to npm and pushes the tag `v<version>` via `.github/workflows/release.yml`. Do not create or push tags manually. Keep the file name `release.yml`, because the npm trusted publisher is bound to it.

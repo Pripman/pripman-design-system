@@ -1,18 +1,27 @@
 name: Release
 
-# Publishes to npm when a version tag is pushed:
-#   npm version patch|minor|major && gitpush pripman-design-system
+# Releases automatically when a PR is merged to main. Bump `version` in package.json
+# (and package-lock.json) in the PR; no manual tag is needed. On every push to main
+# (or manual run) the workflow checks the version in package.json:
+#   - already on npm and tagged: nothing to do
+#   - on npm but not tagged:     only create and push the tag v<version>
+#   - not on npm:                typecheck, test, build, publish, then push the tag
 #
 # Auth: npm trusted publishing (OIDC). No npm token is stored anywhere; npm trusts
 # this workflow file (release.yml) in Pripman/pripman-design-system. Provenance is
 # generated automatically.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # push the version tag
   id-token: write # npm trusted publishing (OIDC) + provenance
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -24,17 +33,50 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false # never use caching in release builds
-      - name: Use an npm with trusted publishing support (>= 11.5.1)
-        run: npm install -g npm@latest
-      - name: Tag must match package.json version
+      - name: Check whether this version is already released
+        id: check
         run: |
-          VERSION="v$(node -p "require('./package.json').version")"
-          if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match package.json $VERSION" >&2
-            exit 1
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$(npm view "$NAME@$VERSION" version 2>/dev/null)" ]; then
+            ON_NPM=true
+          else
+            ON_NPM=false
           fi
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm publish --access public
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
+            TAGGED=true
+          else
+            TAGGED=false
+          fi
+          echo "on_npm=$ON_NPM" >> "$GITHUB_OUTPUT"
+          echo "tagged=$TAGGED" >> "$GITHUB_OUTPUT"
+
+          if [ "$ON_NPM" = true ] && [ "$TAGGED" = true ]; then
+            echo "::notice::$NAME@$VERSION is already published and tagged ($TAG); nothing to release."
+          fi
+      - name: Use an npm with trusted publishing support (>= 11.5.1)
+        if: steps.check.outputs.on_npm == 'false'
+        run: npm install -g npm@latest
+      - if: steps.check.outputs.on_npm == 'false'
+        run: npm ci
+      - if: steps.check.outputs.on_npm == 'false'
+        run: npm run typecheck
+      - if: steps.check.outputs.on_npm == 'false'
+        run: npm test
+      - if: steps.check.outputs.on_npm == 'false'
+        run: npm run build
+      - if: steps.check.outputs.on_npm == 'false'
+        run: npm publish --access public
+      - name: Create and push the version tag
+        if: steps.check.outputs.tagged == 'false'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
