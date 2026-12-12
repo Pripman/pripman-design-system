@@ -6,7 +6,7 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   hover?: boolean;
   /** Tighter cell padding. */
   compact?: boolean;
-  /** Stacked card layout at 40rem and below. Mark the title cell with `pds-table__title`. */
+  /** Stacked card layout at 40rem and below. Mark the title cell with `pds-table__title`, and put `data-label="<column title>"` on every data cell to show its column title when stacked. */
   stack?: boolean;
 }
 
