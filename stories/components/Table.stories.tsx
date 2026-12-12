@@ -52,26 +52,26 @@ export const PanelDividers: Story = {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: 'var(--pds-space-4)' }}>
           <Table compact>
             <colgroup><col /><col className="pds-table__divider" /></colgroup>
-            <thead><tr><th>Input</th><th>Delay on</th></tr></thead>
+            <thead><tr><th>Room</th><th>Temp</th></tr></thead>
             <tbody>
-              <tr><td>Level</td><td>Mix</td></tr>
-              <tr><td className="pds-table__num">0.0 dB</td><td className="pds-table__num">0 %</td></tr>
+              <tr><td>Kitchen</td><td className="pds-table__num">21.5 °C</td></tr>
+              <tr><td>Office</td><td className="pds-table__num">20.0 °C</td></tr>
             </tbody>
           </Table>
           <Table compact>
             <colgroup><col /><col className="pds-table__divider" /></colgroup>
-            <thead><tr><th>DAW sync</th><th>Delay mod</th></tr></thead>
+            <thead><tr><th>Month</th><th>Spent</th></tr></thead>
             <tbody>
-              <tr><td>Subdiv 1/8</td><td>Inv. dly mod</td></tr>
-              <tr><td>Straight</td><td>Deep mod</td></tr>
+              <tr><td>October</td><td className="pds-table__num">4,210</td></tr>
+              <tr><td>November</td><td className="pds-table__num">3,980</td></tr>
             </tbody>
           </Table>
           <Table compact>
-            <thead><tr><th>Thresholds</th><th>Value</th></tr></thead>
+            <thead><tr><th>Plant</th><th>Water every</th></tr></thead>
             <tbody>
-              <tr><td>Dly mod</td><td className="pds-table__num">5</td></tr>
-              <tr><td>Pan mod</td><td className="pds-table__num">5</td></tr>
-              <tr><td>Dyn FB</td><td className="pds-table__num">9</td></tr>
+              <tr><td>Basil</td><td>2 days</td></tr>
+              <tr><td>Fern</td><td>4 days</td></tr>
+              <tr><td>Cactus</td><td>3 weeks</td></tr>
             </tbody>
           </Table>
         </div>
