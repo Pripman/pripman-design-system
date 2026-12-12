@@ -55,7 +55,7 @@ export const PlainHTML: Story = {
     <h3 class="pds-card__title">Oak panel</h3>
   </div>
   <div class="pds-card__body">
-    <p class="pds-text">Wood grain is pure CSS, so there are no images to load.</p>
+    <p class="pds-text">The oak sheen is pure CSS, so there are no images to load.</p>
   </div>
 </div>`),
 };

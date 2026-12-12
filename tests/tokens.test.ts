@@ -111,6 +111,9 @@ describe('tokens', () => {
     defined.add('--pds-table-line'); // set by oak surfaces, with a fg-muted fallback
     defined.add('--pds-table-radius'); // component-level custom property
     defined.add('--pds-table-line-width'); // optional override, 2px fallback
+    defined.add('--pds-table-fg'); // set by oak surfaces, with fallbacks
+    defined.add('--pds-table-fg-muted');
+    defined.add('--pds-table-border');
     const cssDir = join(root, 'src', 'css');
     const files = ['base.css', ...readdirSync(join(cssDir, 'components')).map((f: string) => `components/${f}`)];
     const missing: string[] = [];

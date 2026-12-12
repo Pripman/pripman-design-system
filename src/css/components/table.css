@@ -11,7 +11,7 @@
   border: var(--_w) solid var(--pds-table-line, var(--pds-color-fg-muted));
   border-radius: var(--pds-table-radius);
   table-layout: fixed;
-  color: var(--pds-color-fg);
+  color: var(--pds-table-fg, var(--pds-color-fg));
   font-size: var(--pds-font-size-sm);
 }
 
@@ -21,7 +21,7 @@
 .pds-table th,
 .pds-table td {
   padding: var(--pds-space-2) var(--pds-space-3);
-  border-bottom: 1px solid var(--pds-color-border);
+  border-bottom: 1px solid var(--pds-table-border, var(--pds-color-border));
   text-align: left;
   vertical-align: middle;
   overflow-wrap: anywhere;
@@ -32,7 +32,7 @@
   font-weight: var(--pds-font-weight-medium);
   text-transform: uppercase;
   letter-spacing: var(--pds-font-letter-spacing-wide);
-  color: var(--pds-color-fg-muted);
+  color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
 }
 
 /* Column names sit on the top border: with line-height 0 the text is centred on the cell's
@@ -47,7 +47,7 @@
   white-space: nowrap;
   overflow-wrap: normal;
   vertical-align: top;
-  color: var(--pds-color-fg);
+  color: var(--pds-table-fg, var(--pds-color-fg));
 }
 
 /* Only the label text cuts the line: ::first-line paints just behind the text. */
@@ -79,7 +79,7 @@
 .pds-table th.pds-table__group,
 .pds-table td.pds-table__group {
   background: var(--pds-color-surface-sunken);
-  color: var(--pds-color-fg);
+  color: var(--pds-table-fg, var(--pds-color-fg));
 }
 
 /* Narrow, non-wrapping cell for ids / numbers. */
@@ -199,7 +199,7 @@
 }
 
 /* Placeholder-only cell (e.g. an em dash); hidden in the stacked layout. */
-.pds-table .pds-table__empty { color: var(--pds-color-fg-muted); }
+.pds-table .pds-table__empty { color: var(--pds-table-fg-muted, var(--pds-color-fg-muted)); }
 
 /* Actions column (opt-in): the last cell of each data row holds a kebab menu. */
 .pds-table--actions { table-layout: auto; }
@@ -316,7 +316,7 @@
     font-weight: var(--pds-font-weight-medium);
     text-transform: uppercase;
     letter-spacing: var(--pds-font-letter-spacing-wide);
-    color: var(--pds-color-fg-muted);
+    color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
   }
 
   .pds-table--stack tbody tr:has(> [data-label]) { align-items: flex-start; gap: var(--pds-space-2) var(--pds-space-4); }
@@ -342,7 +342,7 @@
     padding: 0;
     background: none;
     font-size: var(--pds-font-size-xs);
-    color: var(--pds-color-fg-muted);
+    color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
   }
 
   /* Actions: a kebab-only last cell is pinned to the panel's top-right corner. */
