@@ -109,15 +109,12 @@ foreground/background pairs belong in the contrast checks in `tests/tokens.test.
 
 ## Releasing
 
-Releases are published to npm by GitHub Actions (`.github/workflows/release.yml`) when a `v*` tag is pushed:
+Releases are automatic. Bump `version` in `package.json` and `package-lock.json` in your PR; merging to `main`
+releases it. No manual tag is needed.
 
-```sh
-npm version minor        # or patch / major; bumps package.json and creates the tag
-git push --follow-tags
-```
-
-The workflow checks that the tag matches `package.json`, runs the type check, tests and build, and publishes with
-provenance. Authentication uses npm trusted publishing (OIDC), configured on npmjs.com for this repository and
+On every push to `main` (and on manual "Run workflow"), `.github/workflows/release.yml` checks whether that version
+is already on npm and tagged. If not, it runs the type check, tests and build, publishes with provenance, and then
+pushes the tag `v<version>`. If the version is already released, the run does nothing and still passes. Authentication uses npm trusted publishing (OIDC), configured on npmjs.com for this repository and
 `release.yml`. No npm token is stored anywhere. Renaming the workflow file breaks publishing until the trusted
 publisher on npmjs.com is updated to match.
 
