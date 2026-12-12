@@ -118,6 +118,13 @@ pushes the tag `v<version>`. If the version is already released, the run does no
 `release.yml`. No npm token is stored anywhere. Renaming the workflow file breaks publishing until the trusted
 publisher on npmjs.com is updated to match.
 
+### Version-bump check
+
+On every pull request, the `version-bump` job in `.github/workflows/ci.yml` runs `scripts/check-version-bump.mjs`. It fails
+unless `package.json`'s version is strictly greater (semver) than the one on the base branch, and the two version fields at
+the top of `package-lock.json` match `package.json`. For PRs that should not be released (docs or CI-only changes), add the
+`no-release` label: the check is skipped, and adding or removing the label re-runs it.
+
 ## License
 
 MIT
