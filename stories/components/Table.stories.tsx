@@ -36,6 +36,50 @@ export const Basic: Story = {
   ),
 };
 
+export const PanelDividers: Story = {
+  name: 'Panel with column dividers',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Every table is a panel: a strong rounded outline with the column names in the top line. The labels cut the line with `--pds-table-surface`, which `Card` and its variants set for you; set it yourself on any other background. Column dividers are opt-in per column: `<col className="pds-table__divider" />` draws a line on the left edge of that column, from the top line to the bottom line. They are hidden in the stacked layout.',
+      },
+    },
+  },
+  render: () => (
+    <Card variant="sunken">
+      <CardBody>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: 'var(--pds-space-4)' }}>
+          <Table compact>
+            <colgroup><col /><col className="pds-table__divider" /></colgroup>
+            <thead><tr><th>Input</th><th>Delay on</th></tr></thead>
+            <tbody>
+              <tr><td>Level</td><td>Mix</td></tr>
+              <tr><td className="pds-table__num">0.0 dB</td><td className="pds-table__num">0 %</td></tr>
+            </tbody>
+          </Table>
+          <Table compact>
+            <colgroup><col /><col className="pds-table__divider" /></colgroup>
+            <thead><tr><th>DAW sync</th><th>Delay mod</th></tr></thead>
+            <tbody>
+              <tr><td>Subdiv 1/8</td><td>Inv. dly mod</td></tr>
+              <tr><td>Straight</td><td>Deep mod</td></tr>
+            </tbody>
+          </Table>
+          <Table compact>
+            <thead><tr><th>Thresholds</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Dly mod</td><td className="pds-table__num">5</td></tr>
+              <tr><td>Pan mod</td><td className="pds-table__num">5</td></tr>
+              <tr><td>Dyn FB</td><td className="pds-table__num">9</td></tr>
+            </tbody>
+          </Table>
+        </div>
+      </CardBody>
+    </Card>
+  ),
+};
+
 export const Grouped: Story = {
   render: () => (
     <Card>
@@ -86,7 +130,7 @@ export const Stacked: Story = {
     docs: {
       description: {
         story:
-          'Add `stack` (`.pds-table--stack`) to turn rows into compact cards at 40rem and below. Mark the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (`TableEmptyCell`); they are hidden when stacked. Because `thead` is hidden when stacked, put `data-label="<column title>"` on every data cell (a plain attribute on `<td>`, also in plain HTML/CSS: `<td data-label="Status">`); it is shown as a label above the value, only in the stacked layout. The title cell then takes the full row and the other cells sit side by side below it. Resize the viewport to see it.',
+          'Add `stack` (`.pds-table--stack`) to turn rows into rounded panels at 40rem and below, with the title cell in the top line of each panel. Mark the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (`TableEmptyCell`); they are hidden when stacked. Because `thead` is hidden when stacked, put `data-label="<column title>"` on every data cell (a plain attribute on `<td>`, also in plain HTML/CSS: `<td data-label="Status">`); it is shown as a label above the value, only in the stacked layout. The other cells sit side by side inside the panel. Resize the viewport to see it.',
       },
     },
   },

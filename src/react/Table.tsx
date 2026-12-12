@@ -1,6 +1,11 @@
 import { forwardRef, type TableHTMLAttributes, type TdHTMLAttributes } from 'react';
 import { cx } from './cx';
 
+/**
+ * Panel-style table: a rounded outline with the column names in the top line. The labels cut the line with
+ * `--pds-table-surface` (set automatically inside `Card`; defaults to the canvas colour). For a vertical line between
+ * columns, mark the column with `<col className="pds-table__divider" />` in a `<colgroup>`.
+ */
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   /** Highlight rows on hover. */
   hover?: boolean;

@@ -77,7 +77,14 @@ Tabs, Badge, Table, Spinner, DigitalDisplay, Stack. Every component exists as pl
 classes, so HTML and React output look identical.
 
 Tables: add `.pds-table--stack` (React: `<Table stack>`) to turn rows into compact cards at 40rem (640px) and below. Mark
-the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (React: `TableEmptyCell`).
+the title cell with `.pds-table__title` and placeholder-only cells with `.pds-table__empty` (React: `TableEmptyCell`). When stacked, every row
+is its own rounded panel with the title in its top line.
+
+Tables are drawn as panels: a strong rounded outline with the column names sitting in the top line, like the section titles
+on a hardware faceplate. The labels cut the line by painting the background colour behind their text, taken from
+`--pds-table-surface` (set automatically inside `.pds-card` and its variants; defaults to the canvas colour). On any other
+background set `--pds-table-surface` yourself. `--pds-table-line` overrides the line colour. For a vertical line between
+columns, mark the column: `<col class="pds-table__divider">` (opt-in, hidden in the stacked layout).
 
 Select: in Chromium 135+ the open list uses a stompbox-style LED (lit on the selected option, unlit on the rest) instead of the
 native checkmark, via `appearance: base-select`. Other browsers fall back to the native picker.

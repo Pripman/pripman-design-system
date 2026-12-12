@@ -1,10 +1,21 @@
+/* Panel table: a rounded outline with the column names sitting in the top line,
+   like the section titles on a hardware faceplate.
+   --pds-table-surface is the colour behind the table; the labels paint it to cut the line.
+   Cards set it automatically; set it yourself on other backgrounds. */
 .pds-table {
+  --pds-table-radius: var(--pds-radius-md);
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--pds-table-line, var(--pds-color-fg-muted));
+  border-radius: var(--pds-table-radius);
   table-layout: fixed;
   color: var(--pds-color-fg);
   font-size: var(--pds-font-size-sm);
 }
+
+/* Room above the table for the labels that sit on the top line. */
+.pds-table:has(> thead) { margin-top: 0.5rem; }
 
 .pds-table th,
 .pds-table td {
@@ -23,10 +34,42 @@
   color: var(--pds-color-fg-muted);
 }
 
+/* Column names sit on the top border: with line-height 0 the text is centred on the cell's
+   top edge, which is the border. The cells themselves stay in place so column backgrounds
+   (dividers) run through the whole header row. */
+.pds-table > thead > tr > th {
+  position: relative;
+  padding-block: 0 var(--pds-space-3);
+  padding-inline-start: var(--pds-space-2);
+  border-bottom: 0;
+  line-height: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  vertical-align: top;
+  color: var(--pds-color-fg);
+}
+
+/* Only the label text cuts the line: ::first-line paints just behind the text. */
+.pds-table > thead > tr > th::first-line {
+  background: var(--pds-table-surface, var(--pds-color-canvas));
+}
+
+/* A little gap on each side of the label (skipped for empty / visually hidden labels). */
+.pds-table > thead > tr > th:not(:empty, :has(> .pds-visually-hidden:only-child))::before,
+.pds-table > thead > tr > th:not(:empty, :has(> .pds-visually-hidden:only-child))::after {
+  content: '\00a0';
+}
+
 .pds-table tbody tr:last-child > td,
 .pds-table tbody tr:last-child > th {
   border-bottom: 0;
 }
+
+/* Keep cell backgrounds (group rows, hover) inside the rounded corners. */
+.pds-table tbody:last-child tr:last-child > :first-child { border-bottom-left-radius: calc(var(--pds-table-radius) - 1px); }
+.pds-table tbody:last-child tr:last-child > :last-child { border-bottom-right-radius: calc(var(--pds-table-radius) - 1px); }
+.pds-table:not(:has(> thead)) tbody:first-child tr:first-child > :first-child { border-top-left-radius: calc(var(--pds-table-radius) - 1px); }
+.pds-table:not(:has(> thead)) tbody:first-child tr:first-child > :last-child { border-top-right-radius: calc(var(--pds-table-radius) - 1px); }
 
 .pds-table .pds-badge { white-space: nowrap; }
 
@@ -45,13 +88,114 @@
   font-variant-numeric: tabular-nums;
 }
 
-.pds-table--hover tbody tr:hover > td { background: var(--pds-color-surface-sunken); }
+/* Translucent so column dividers stay visible on the hovered row. */
+.pds-table--hover tbody tr:hover > td {
+  background: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
+}
 
 .pds-table--compact th,
 .pds-table--compact td { padding: var(--pds-space-1) var(--pds-space-2); }
 
-/* Edge to edge inside a card body. */
-.pds-card__body:has(> .pds-table:only-child) { padding: 0; }
+.pds-table--compact > thead > tr > th {
+  padding-block: 0 var(--pds-space-2);
+  padding-inline-start: var(--pds-space-2);
+}
+
+/* Column divider (opt-in): <col class="pds-table__divider"> draws a line on the left
+   edge of that column, from the top line to the bottom line. Column backgrounds sit
+   under the cells, so group rows (opaque) interrupt it and hover rows (translucent) don't. */
+.pds-table col.pds-table__divider {
+  background: linear-gradient(var(--pds-table-line, var(--pds-color-fg-muted)), var(--pds-table-line, var(--pds-color-fg-muted))) no-repeat left top / 1px 100%;
+}
+
+/* Joints: where the top line meets a divider it bends down from both sides (╮╭) into one
+   line, like the shared section lines on a faceplate. The divider column's header cell draws
+   both arcs over the border and cuts the straight line up to its label.
+   Selectors are generated for columns 2-12. */
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(2)) > thead > tr > th:nth-child(2),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(3)) > thead > tr > th:nth-child(3),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(4)) > thead > tr > th:nth-child(4),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(5)) > thead > tr > th:nth-child(5),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(6)) > thead > tr > th:nth-child(6),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(7)) > thead > tr > th:nth-child(7),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(8)) > thead > tr > th:nth-child(8),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(9)) > thead > tr > th:nth-child(9),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(10)) > thead > tr > th:nth-child(10),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(11)) > thead > tr > th:nth-child(11),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(12)) > thead > tr > th:nth-child(12) {
+  --_joint: 7px; /* 6px radius + the 1px line */
+  padding-inline-start: calc(var(--_joint) + var(--pds-space-1) + 2px);
+}
+
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(2)) > thead > tr > th:nth-child(2)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(3)) > thead > tr > th:nth-child(3)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(4)) > thead > tr > th:nth-child(4)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(5)) > thead > tr > th:nth-child(5)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(6)) > thead > tr > th:nth-child(6)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(7)) > thead > tr > th:nth-child(7)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(8)) > thead > tr > th:nth-child(8)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(9)) > thead > tr > th:nth-child(9)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(10)) > thead > tr > th:nth-child(10)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(11)) > thead > tr > th:nth-child(11)::before,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(12)) > thead > tr > th:nth-child(12)::before {
+  --_line: var(--pds-table-line, var(--pds-color-fg-muted));
+  --_surface: var(--pds-table-surface, var(--pds-color-canvas));
+  --_arc: transparent calc(var(--_joint) - 1.5px), var(--_line) calc(var(--_joint) - 1px),
+    var(--_line) calc(var(--_joint) - 0.5px), var(--_surface) var(--_joint);
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: calc(1px - var(--_joint));
+  width: calc(2 * var(--_joint) - 1px + var(--pds-space-1) + 2px); /* up to the label */
+  height: var(--_joint);
+  background:
+    radial-gradient(circle at 0 100%, var(--_arc)) left 0 top 0 / calc(var(--_joint) - 1px) var(--_joint) no-repeat,
+    radial-gradient(circle at 100% 100%, var(--_arc)) left calc(var(--_joint) - 1px) top 0 / var(--_joint) var(--_joint) no-repeat,
+    linear-gradient(var(--_surface), var(--_surface)) left calc(2 * var(--_joint) - 1px) top 0 / 100% 2px no-repeat;
+}
+
+/* Bottom joints (╯╰): the divider column's cell in the last row draws them over the bottom line. */
+:where(.pds-table:has(> colgroup > col.pds-table__divider:nth-child(2)) > tbody:last-child > tr:last-child > td:nth-child(2),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(3)) > tbody:last-child > tr:last-child > td:nth-child(3),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(4)) > tbody:last-child > tr:last-child > td:nth-child(4),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(5)) > tbody:last-child > tr:last-child > td:nth-child(5),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(6)) > tbody:last-child > tr:last-child > td:nth-child(6),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(7)) > tbody:last-child > tr:last-child > td:nth-child(7),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(8)) > tbody:last-child > tr:last-child > td:nth-child(8),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(9)) > tbody:last-child > tr:last-child > td:nth-child(9),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(10)) > tbody:last-child > tr:last-child > td:nth-child(10),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(11)) > tbody:last-child > tr:last-child > td:nth-child(11),
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(12)) > tbody:last-child > tr:last-child > td:nth-child(12)) {
+  --_joint: 7px;
+  position: relative;
+}
+
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(2)) > tbody:last-child > tr:last-child > td:nth-child(2)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(3)) > tbody:last-child > tr:last-child > td:nth-child(3)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(4)) > tbody:last-child > tr:last-child > td:nth-child(4)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(5)) > tbody:last-child > tr:last-child > td:nth-child(5)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(6)) > tbody:last-child > tr:last-child > td:nth-child(6)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(7)) > tbody:last-child > tr:last-child > td:nth-child(7)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(8)) > tbody:last-child > tr:last-child > td:nth-child(8)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(9)) > tbody:last-child > tr:last-child > td:nth-child(9)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(10)) > tbody:last-child > tr:last-child > td:nth-child(10)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(11)) > tbody:last-child > tr:last-child > td:nth-child(11)::after,
+.pds-table:has(> colgroup > col.pds-table__divider:nth-child(12)) > tbody:last-child > tr:last-child > td:nth-child(12)::after {
+  --_line: var(--pds-table-line, var(--pds-color-fg-muted));
+  --_surface: var(--pds-table-surface, var(--pds-color-canvas));
+  --_arc: transparent calc(var(--_joint) - 1.5px), var(--_line) calc(var(--_joint) - 1px),
+    var(--_line) calc(var(--_joint) - 0.5px), var(--_surface) var(--_joint);
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: calc(1px - var(--_joint));
+  width: calc(2 * var(--_joint) - 1px);
+  height: var(--_joint);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, var(--_arc)) left 0 bottom 0 / calc(var(--_joint) - 1px) var(--_joint) no-repeat,
+    radial-gradient(circle at 100% 0, var(--_arc)) left calc(var(--_joint) - 1px) bottom 0 / var(--_joint) var(--_joint) no-repeat;
+}
 
 /* Placeholder-only cell (e.g. an em dash); hidden in the stacked layout. */
 .pds-table .pds-table__empty { color: var(--pds-color-fg-muted); }
@@ -87,25 +231,48 @@
 /* The title column can't be squeezed into a vertical strip. */
 .pds-table--actions .pds-table__title { min-width: 6rem; }
 
-/* Stacked card layout on narrow screens (opt-in). Mark the title cell with .pds-table__title. */
+/* Stacked layout on narrow screens (opt-in): every row becomes its own rounded panel,
+   with the title cell (.pds-table__title) sitting in the panel's top line. */
 @media (max-width: 40rem) {
   .pds-table--stack,
   .pds-table--stack tbody,
   .pds-table--stack tr { display: block; }
 
+  .pds-table--stack {
+    border: 0;
+    border-radius: 0;
+    margin-top: 0;
+  }
+
   .pds-table--stack thead,
   .pds-table--stack colgroup { display: none; }
 
+  /* No divider joints in the stacked layout. */
+  .pds-table--stack tbody td::after { content: none !important; }
+
+  .pds-table--stack tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pds-space-4);
+  }
+
+  .pds-table--stack tbody:first-child,
+  .pds-table--stack thead + tbody { padding-top: 0.5rem; }
+
+  .pds-table--stack tbody + tbody { margin-top: var(--pds-space-4); }
+
   .pds-table--stack tbody tr {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--pds-space-1) var(--pds-space-2);
-    padding: var(--pds-space-2) var(--pds-space-3);
-    border-bottom: 1px solid var(--pds-color-border);
+    padding: var(--pds-space-3);
+    border: 1px solid var(--pds-table-line, var(--pds-color-fg-muted));
+    border-radius: var(--pds-table-radius);
   }
 
-  .pds-table--stack tbody tr:last-child { border-bottom: 0; }
+  .pds-table--stack tbody tr:has(> .pds-table__title) { padding-top: var(--pds-space-4); }
 
   .pds-table--stack tbody tr > td,
   .pds-table--stack tbody tr > th {
@@ -114,14 +281,30 @@
     min-width: 0;
     padding: 0;
     border: 0;
+    border-radius: 0;
   }
 
   .pds-table--stack tbody tr > .pds-table__empty { display: none; }
 
-  .pds-table--stack tbody tr > .pds-table__title {
-    flex: 1 1 calc(100% - 4.5rem);
-    min-width: 0;
+  /* The title sits in the top line and cuts it with the surface colour. */
+  .pds-table--stack tbody tr > .pds-table__title,
+  .pds-table--stack tbody tr > .pds-table__title[data-label] {
+    position: absolute;
+    top: 0;
+    left: var(--pds-space-2);
+    max-width: calc(100% - 2 * var(--pds-space-2));
+    padding: 0 var(--pds-space-1);
+    transform: translateY(calc(-50% - 0.5px));
+    background: var(--pds-table-surface, var(--pds-color-canvas));
+    font-weight: var(--pds-font-weight-medium);
+    line-height: 1.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
   }
+
+  .pds-table--stack tbody tr > .pds-table__title[data-label]::before { content: none; }
 
   /* Column title above the value, from data-label="<column title>". */
   .pds-table--stack tbody tr > [data-label]::before {
@@ -135,28 +318,39 @@
     color: var(--pds-color-fg-muted);
   }
 
-  /* With labels the title takes the full row; the other cells sit side by side below it. */
   .pds-table--stack tbody tr:has(> [data-label]) { align-items: flex-start; gap: var(--pds-space-2) var(--pds-space-4); }
 
-  .pds-table--stack tbody tr > .pds-table__title[data-label] {
-    flex: 1 1 100%;
-    order: -1;
+  /* Hover tints the whole panel instead of single cells. */
+  .pds-table--stack.pds-table--hover tbody tr:hover > td:not(.pds-table__title) { background: none; }
+  .pds-table--stack.pds-table--hover tbody tr:not(:has(> .pds-table__group)):hover {
+    background: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
   }
 
-  .pds-table--stack tbody tr > .pds-table__group {
-    flex: 1 1 100%;
-    padding: var(--pds-space-2) var(--pds-space-3);
-  }
-
+  /* Group rows become plain headings between the panels. */
   .pds-table--stack tbody tr:has(> .pds-table__group) {
     padding: 0;
     gap: 0;
+    border: 0;
+    border-radius: 0;
   }
 
-  /* Actions: a kebab-only last cell is pinned to the card's top-right corner. */
+  .pds-table--stack tbody tr:has(> .pds-table__group) + tr { margin-top: var(--pds-space-1); }
+
+  .pds-table--stack tbody tr > .pds-table__group {
+    flex: 1 1 100%;
+    padding: 0;
+    background: none;
+    font-size: var(--pds-font-size-xs);
+    color: var(--pds-color-fg-muted);
+  }
+
+  /* Actions: a kebab-only last cell is pinned to the panel's top-right corner. */
   .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) {
-    position: relative;
     padding-right: calc(var(--pds-size-control-md) + var(--pds-space-3));
+  }
+
+  .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) > .pds-table__title {
+    max-width: calc(100% - var(--pds-size-control-md) - 2 * var(--pds-space-2));
   }
 
   .pds-table--stack.pds-table--actions tbody tr > td:last-child:has(> .pds-kebab:only-child) {
