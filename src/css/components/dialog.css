@@ -1,5 +1,6 @@
 /* Built on the native <dialog> element: open with dialog.showModal(). */
 .pds-dialog {
+  --pds-table-surface: var(--pds-color-surface-raised);
   width: min(32rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 0;

@@ -86,6 +86,10 @@ on a hardware faceplate. The labels cut the line by painting the background colo
 background set `--pds-table-surface` yourself. `--pds-table-line` overrides the line colour and `--pds-table-line-width` its width (default 2px). For a vertical line between
 columns, mark the column: `<col class="pds-table__divider">` (opt-in, hidden in the stacked layout).
 
+Fields (`.pds-input`, `.pds-select`, textareas) use the same panel look: the table outline (`--pds-table-line`,
+`--pds-table-line-width`) and the label (`.pds-field__label`, placed right before the control) in the top line, styled like a
+column name and cutting the line with `--pds-table-surface` (also set by `.pds-dialog`).
+
 Select: in Chromium 135+ the open list uses a stompbox-style LED (lit on the selected option, unlit on the rest) instead of the
 native checkmark, via `appearance: base-select`. Other browsers fall back to the native picker.
 
