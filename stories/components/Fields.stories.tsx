@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Select, Stack, TextArea, TextField } from '../../src/react';
+import { Card, CardBody, Select, Stack, Table, TextArea, TextField } from '../../src/react';
 import { html } from '../html';
 
 const meta = {
@@ -11,6 +11,14 @@ const meta = {
       <TextField {...args} error={args.error || undefined} />
     </div>
   ),
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Fields share the table panel look: the same outline as `Table` and the label in the top line, styled like a column name. The label cuts the line with `--pds-table-surface`, which `Card`, its variants and `Dialog` set for you; set it yourself on any other background.',
+      },
+    },
+  },
 } satisfies Meta<typeof TextField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -64,4 +72,42 @@ export const PlainHTML: Story = {
   <input id="tempo" class="pds-input" type="number" value="120" aria-describedby="tempo-hint" />
   <span id="tempo-hint" class="pds-field__hint">Beats per minute</span>
 </div>`),
+};
+
+export const WithTable: Story = {
+  name: 'Next to a table',
+  render: () => (
+    <Card variant="sunken" style={{ maxWidth: 480 }}>
+      <CardBody>
+        <Stack gap="5">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--pds-space-4)' }}>
+            <TextField label="Name" defaultValue="Main" />
+            <Select label="Type" defaultValue="mix">
+              <option value="mix">Mix</option>
+              <option value="aux">Aux</option>
+            </Select>
+          </div>
+          <Table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Left</td>
+                <td>-6 dB</td>
+              </tr>
+              <tr>
+                <td>Right</td>
+                <td>-4 dB</td>
+              </tr>
+            </tbody>
+          </Table>
+          <TextArea label="Notes" placeholder="Anything to remember?" />
+        </Stack>
+      </CardBody>
+    </Card>
+  ),
 };

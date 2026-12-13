@@ -1,19 +1,41 @@
-/* Text inputs, textareas and selects, with label / hint / error. */
+/* Text inputs, textareas and selects, with label / hint / error.
+   Panel style, matching .pds-table: the control has the same outline as a table, and the
+   label sits in its top line like a column name, cutting the line with --pds-table-surface
+   (set by cards and dialogs; defaults to the canvas colour). The label must come right
+   before the control. */
 .pds-field {
+  --_w: var(--pds-table-line-width, 2px);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--pds-space-1);
+  margin-top: 0.5rem; /* room for the label on the top line */
 }
 
 .pds-field__label {
-  font-size: var(--pds-font-size-sm);
+  position: absolute;
+  top: calc(var(--_w) / 2);
+  left: calc(var(--_w) + var(--pds-space-2));
+  z-index: 1;
+  max-width: calc(100% - 2 * (var(--_w) + var(--pds-space-2)));
+  padding: 0 0.25em;
+  transform: translateY(-50%);
+  background: var(--pds-table-surface, var(--pds-color-canvas));
+  font-size: var(--pds-font-size-xs);
   font-weight: var(--pds-font-weight-medium);
-  color: var(--pds-color-fg);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: var(--pds-font-letter-spacing-wide);
+  color: var(--pds-table-fg, var(--pds-color-fg));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
 .pds-field__hint {
   font-size: var(--pds-font-size-xs);
-  color: var(--pds-color-fg-muted);
+  color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
 }
 
 .pds-field__error {
@@ -27,10 +49,10 @@
   width: 100%;
   min-height: var(--pds-size-control-md);
   padding: 0 var(--pds-space-3);
-  border: 1px solid var(--pds-color-border-strong);
+  border: var(--pds-table-line-width, 2px) solid var(--pds-table-line, var(--pds-color-fg-muted));
   border-radius: var(--pds-radius-md);
-  background: var(--pds-color-surface-sunken);
-  color: var(--pds-color-fg);
+  background-color: transparent;
+  color: var(--pds-table-fg, var(--pds-color-fg));
   font: inherit;
   font-size: var(--pds-font-size-md);
   transition: border-color var(--pds-duration-fast) var(--pds-easing-standard);
@@ -42,23 +64,31 @@ textarea.pds-input {
   resize: vertical;
 }
 
-.pds-input::placeholder { color: var(--pds-color-fg-muted); opacity: 0.8; }
+.pds-field__label + textarea.pds-input { padding-top: var(--pds-space-3); }
+
+.pds-input::placeholder { color: var(--pds-table-fg-muted, var(--pds-color-fg-muted)); opacity: 0.8; }
 
 .pds-input:hover,
-.pds-select:hover { border-color: var(--pds-color-fg-muted); }
+.pds-select:hover { border-color: var(--pds-table-fg, var(--pds-color-fg)); }
 
+/* Focus recolours the outline (and the label) instead of adding a second ring. */
 .pds-input:focus-visible,
 .pds-select:focus-visible {
-  outline: 2px solid var(--pds-color-focus);
-  outline-offset: 0;
+  outline: none;
   border-color: var(--pds-color-focus);
 }
+
+.pds-field:has(> :is(.pds-input, .pds-select):focus-visible) > .pds-field__label { color: var(--pds-color-focus); }
 
 .pds-input[aria-invalid="true"],
 .pds-select[aria-invalid="true"] { border-color: var(--pds-color-danger); }
 
+.pds-field:has(> [aria-invalid="true"]) > .pds-field__label { color: var(--pds-color-danger); }
+
 .pds-input:disabled,
 .pds-select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pds-field:has(> :disabled) > .pds-field__label { opacity: 0.5; }
 
 .pds-select {
   appearance: none;
