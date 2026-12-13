@@ -1,3 +1,4 @@
+export { Accordion, type AccordionProps } from './Accordion';
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
 export { Card, CardHeader, CardTitle, CardBody, CardFooter, type CardProps, type CardVariant } from './Card';
 export {

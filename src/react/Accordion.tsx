@@ -1,0 +1,30 @@
+import { forwardRef, type DetailsHTMLAttributes, type ReactNode } from 'react';
+import { cx } from './cx';
+
+export interface AccordionProps extends Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'title'> {
+  /** Shown in the panel's top line. */
+  title: ReactNode;
+  /** Open on first render; after that the user toggles it. Use `open` + `onToggle` to control it. */
+  defaultOpen?: boolean;
+  /** Class name for the body wrapper. */
+  bodyClassName?: string;
+}
+
+/**
+ * Collapsible panel built on the native `<details>`: the title and a chevron sit in the top line (like a table's
+ * column names), and the outline grows around the content when it opens. Give several accordions the same `name`
+ * to let only one be open at a time.
+ */
+export const Accordion = forwardRef<HTMLDetailsElement, AccordionProps>(function Accordion(
+  { title, defaultOpen, open, bodyClassName, className, children, ...rest },
+  ref,
+) {
+  return (
+    <details ref={ref} className={cx('pds-accordion', className)} open={open ?? defaultOpen} {...rest}>
+      <summary className="pds-accordion__summary">
+        <span className="pds-accordion__title">{title}</span>
+      </summary>
+      <div className={cx('pds-accordion__body', bodyClassName)}>{children}</div>
+    </details>
+  );
+});
