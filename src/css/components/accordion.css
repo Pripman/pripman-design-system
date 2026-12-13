@@ -18,15 +18,17 @@
 /* Stacked accordions: keep the same rhythm as other panels. */
 .pds-accordion + .pds-accordion { margin-top: var(--pds-space-4); }
 
-/* The summary spans the top line plus the strip below it, so the whole closed panel is
-   clickable. The title is centred on the line; the chevron sits inside the panel. */
+/* The summary spans the top line plus the chevron bar below it, so the whole closed panel is
+   clickable. The title is centred on the line; the bar sits inside the panel. */
 .pds-accordion__summary {
+  --_bar: 1.75rem; /* height of the chevron bar */
+  position: relative;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--pds-space-2);
+  min-height: calc(var(--_w) + var(--pds-space-2) + var(--_bar) + var(--pds-space-2));
   margin-top: calc(-1 * var(--_w));
-  padding-inline: var(--pds-space-2) var(--pds-space-3);
+  padding-inline: var(--pds-space-2);
   list-style: none;
   cursor: pointer;
   user-select: none;
@@ -53,21 +55,32 @@
   transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
-/* Chevron inside the panel, top right: the content of a closed panel. Points down when closed, up when open. */
+/* Chevron bar: a button-like strip across the panel's width, just inside the outline.
+   The chevron is centred in it: down when closed, up when open (the bar stays put). */
 .pds-accordion__summary::after {
   content: '';
-  flex: none;
-  margin-block: calc(var(--_w) + var(--pds-space-2)) var(--pds-space-2);
-  width: 1.5rem;
-  height: 1rem;
+  position: absolute;
+  inset: calc(var(--_w) + var(--pds-space-2)) var(--pds-space-2) auto;
+  height: var(--_bar);
+  border-radius: var(--pds-radius-sm);
+  background-color: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
   background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
   background-position: 50% 50%;
   background-size: 0.7rem 0.35rem;
   background-repeat: no-repeat;
-  transition: rotate var(--pds-duration-fast) var(--pds-easing-standard);
+  transition: background-color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
-.pds-accordion[open] > .pds-accordion__summary::after { rotate: 180deg; }
+.pds-accordion[open] > .pds-accordion__summary::after {
+  background-image: conic-gradient(from 135deg at 50% 0%, currentColor 90deg, transparent 0);
+}
+
+.pds-accordion__summary:hover::after { background-color: color-mix(in srgb, var(--pds-color-fg) 12%, transparent); }
+
+.pds-accordion__summary:focus-visible::after {
+  outline: 2px solid var(--pds-color-focus);
+  outline-offset: 0;
+}
 
 .pds-accordion:has(> .pds-accordion__summary:hover) { border-color: var(--pds-table-fg, var(--pds-color-fg)); }
 

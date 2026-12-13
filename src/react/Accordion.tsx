@@ -11,8 +11,8 @@ export interface AccordionProps extends Omit<DetailsHTMLAttributes<HTMLDetailsEl
 }
 
 /**
- * Collapsible panel built on the native `<details>`: the title and a chevron sit in the top line (like a table's
- * column names), and the outline grows around the content when it opens. Give several accordions the same `name`
+ * Collapsible panel built on the native `<details>`: the title sits in the top line (like a table's
+ * column names) with a full-width chevron bar below it, and the outline grows around the content when it opens. Give several accordions the same `name`
  * to let only one be open at a time.
  */
 export const Accordion = forwardRef<HTMLDetailsElement, AccordionProps>(function Accordion(
