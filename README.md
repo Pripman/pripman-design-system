@@ -72,7 +72,7 @@ wins. To re-theme, override semantic tokens such as `--pds-color-primary`.
 
 ## Components (v0.1)
 
-Button, Card (+ Header/Title/Body/Footer), TextField, TextArea, Select, Checkbox, Switch, Dialog (native `<dialog>`),
+Accordion (native `<details>`), Button, Card (+ Header/Title/Body/Footer), TextField, TextArea, Select, Checkbox, Switch, Dialog (native `<dialog>`),
 Tabs, Badge, Table, Spinner, DigitalDisplay, Stack. Every component exists as plain CSS classes. The React components only render those
 classes, so HTML and React output look identical.
 
@@ -89,6 +89,10 @@ columns, mark the column: `<col class="pds-table__divider">` (opt-in, hidden in 
 Fields (`.pds-input`, `.pds-select`, textareas) use the same panel look: the table outline (`--pds-table-line`,
 `--pds-table-line-width`) and the label (`.pds-field__label`, placed right before the control) in the top line, styled like a
 column name and cutting the line with `--pds-table-surface` (also set by `.pds-dialog`).
+
+Accordions (`<details class="pds-accordion">`, React: `Accordion`) are panels too: the title (`.pds-accordion__title` inside
+`.pds-accordion__summary`) and a chevron sit in the top line, and the outline grows around `.pds-accordion__body` when it opens.
+Give several the same `name` to keep only one open.
 
 Select: in Chromium 135+ the open list uses a stompbox-style LED (lit on the selected option, unlit on the rest) instead of the
 native checkmark, via `appearance: base-select`. Other browsers fall back to the native picker.

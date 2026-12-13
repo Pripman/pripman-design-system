@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  Accordion,
   Badge,
   Button,
   Card,
@@ -374,5 +375,33 @@ describe('Table', () => {
     );
     expect(screen.getByTestId('e')).toHaveClass('pds-table__empty');
     expect(screen.getByTestId('e')).toHaveTextContent('—');
+  });
+});
+
+describe('Accordion', () => {
+  it('renders a details panel with the title in the summary, closed by default', () => {
+    const { container } = render(
+      <Accordion title="Levels" className="extra">
+        <p>Body</p>
+      </Accordion>,
+    );
+    const details = container.querySelector('details')!;
+    expect(details).toHaveClass('pds-accordion', 'extra');
+    expect(details).not.toHaveAttribute('open');
+    const summary = details.querySelector('summary')!;
+    expect(summary).toHaveClass('pds-accordion__summary');
+    expect(summary.querySelector('.pds-accordion__title')).toHaveTextContent('Levels');
+    expect(details.querySelector('.pds-accordion__body')).toHaveTextContent('Body');
+  });
+
+  it('opens with defaultOpen and passes name through', () => {
+    const { container } = render(
+      <Accordion title="Notes" defaultOpen name="group">
+        Body
+      </Accordion>,
+    );
+    const details = container.querySelector('details')!;
+    expect(details).toHaveAttribute('open');
+    expect(details).toHaveAttribute('name', 'group');
   });
 });
