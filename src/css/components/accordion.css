@@ -40,7 +40,7 @@
 .pds-accordion__title,
 .pds-accordion__summary::after {
   margin-top: calc(var(--_w) / 2);
-  transform: translateY(-50%);
+  translate: 0 -50%;
   background-color: var(--_surface);
 }
 
