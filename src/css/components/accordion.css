@@ -18,16 +18,15 @@
 /* Stacked accordions: keep the same rhythm as other panels. */
 .pds-accordion + .pds-accordion { margin-top: var(--pds-space-4); }
 
-/* The summary spans the top line plus a strip below it, so the whole closed panel is
-   clickable. Its title and chevron are centred on the line. */
+/* The summary spans the top line plus the strip below it, so the whole closed panel is
+   clickable. The title is centred on the line; the chevron sits inside the panel. */
 .pds-accordion__summary {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--pds-space-2);
-  min-height: calc(var(--_w) + var(--pds-space-4));
   margin-top: calc(-1 * var(--_w));
-  padding-inline: var(--pds-space-2);
+  padding-inline: var(--pds-space-2) var(--pds-space-3);
   list-style: none;
   cursor: pointer;
   user-select: none;
@@ -37,14 +36,10 @@
 
 .pds-accordion__summary:focus-visible { outline: none; }
 
-.pds-accordion__title,
-.pds-accordion__summary::after {
+.pds-accordion__title {
   margin-top: calc(var(--_w) / 2);
   translate: 0 -50%;
   background-color: var(--_surface);
-}
-
-.pds-accordion__title {
   min-width: 0;
   padding: 0 0.25em;
   font-size: var(--pds-font-size-xs);
@@ -58,10 +53,11 @@
   transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
-/* Chevron in the top line, on the right. Points down when closed, up when open. */
+/* Chevron inside the panel, top right: the content of a closed panel. Points down when closed, up when open. */
 .pds-accordion__summary::after {
   content: '';
   flex: none;
+  margin-block: calc(var(--_w) + var(--pds-space-2)) var(--pds-space-2);
   width: 1.5rem;
   height: 1rem;
   background-image:
@@ -74,8 +70,6 @@
 }
 
 .pds-accordion[open] > .pds-accordion__summary::after { rotate: 180deg; }
-
-.pds-accordion[open] > .pds-accordion__summary { min-height: calc(var(--_w) + var(--pds-space-3)); }
 
 .pds-accordion:has(> .pds-accordion__summary:hover) { border-color: var(--pds-table-fg, var(--pds-color-fg)); }
 
