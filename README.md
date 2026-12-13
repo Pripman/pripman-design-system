@@ -107,6 +107,10 @@ npm run typecheck
 npm run build            # dist/: tokens, CSS, React
 ```
 
+To preview a branch with hot reload from a worktree, run `devserver pripman-design-system`. It reads
+`.agent/dev.json` and starts Storybook on port 6006, bound to `0.0.0.0`, with file-watching by polling so
+edits show up without a restart.
+
 ```
 tokens/primitive/*.json    raw palette, spacing, type, effects (DTCG format: $value/$type)
 tokens/semantic/<theme>.json  semantic tokens per theme; may only reference primitives

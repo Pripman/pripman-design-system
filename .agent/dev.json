@@ -1,0 +1,5 @@
+{
+  "image": "node:22",
+  "command": "npm ci && CHOKIDAR_USEPOLLING=1 npm run storybook -- --host 0.0.0.0 --no-open --ci",
+  "port": 6006
+}
