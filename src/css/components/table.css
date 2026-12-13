@@ -82,6 +82,62 @@
   color: var(--pds-table-fg, var(--pds-color-fg));
 }
 
+/* Collapsible group (opt-in): one <tbody class="pds-table__section"> per group. Its first row holds the
+   heading with a <button class="pds-table__toggle" aria-expanded>; while aria-expanded="false" the other
+   rows are hidden. In plain HTML, flip aria-expanded on click; React users get TableGroup. */
+.pds-table .pds-table__group:has(> .pds-table__toggle) { padding: 0; }
+
+.pds-table__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--pds-space-2) var(--pds-space-3);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pds-table--compact .pds-table__toggle { padding: var(--pds-space-1) var(--pds-space-2); }
+
+.pds-table__toggle:focus-visible {
+  outline: 2px solid var(--pds-color-focus);
+  outline-offset: -2px;
+}
+
+/* Chevron: points down when open, right when collapsed. */
+.pds-table__toggle::before {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 0.75rem;
+  background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
+  background-position: 50% 50%;
+  background-size: 0.7rem 0.35rem;
+  background-repeat: no-repeat;
+  transition: rotate var(--pds-duration-fast) var(--pds-easing-standard);
+}
+
+.pds-table__toggle[aria-expanded='false']::before { rotate: -90deg; }
+
+.pds-table .pds-table__section:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:not(:first-child) {
+  display: none;
+}
+
+/* A collapsed last group ends on its heading row: no separator, rounded bottom corners. */
+.pds-table tbody.pds-table__section:last-child:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:first-child > .pds-table__group {
+  border-bottom: 0;
+  border-bottom-left-radius: calc(var(--pds-table-radius) - var(--_w));
+  border-bottom-right-radius: calc(var(--pds-table-radius) - var(--_w));
+}
+
 /* Narrow, non-wrapping cell for ids / numbers. */
 .pds-table .pds-table__num {
   white-space: nowrap;
@@ -344,6 +400,8 @@
     font-size: var(--pds-font-size-xs);
     color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
   }
+
+  .pds-table--stack tbody tr > .pds-table__group > .pds-table__toggle { padding: 0; gap: var(--pds-space-1); }
 
   /* Actions: a kebab-only last cell is pinned to the panel's top-right corner. */
   .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) {

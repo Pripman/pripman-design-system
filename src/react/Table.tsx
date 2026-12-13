@@ -1,4 +1,11 @@
-import { forwardRef, type TableHTMLAttributes, type TdHTMLAttributes } from 'react';
+import {
+  forwardRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+  type TableHTMLAttributes,
+  type TdHTMLAttributes,
+} from 'react';
 import { cx } from './cx';
 
 /**
@@ -34,6 +41,46 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
       )}
       {...rest}
     />
+  );
+});
+
+export interface TableGroupProps extends Omit<HTMLAttributes<HTMLTableSectionElement>, 'title'> {
+  /** Group heading, e.g. "Pull requests (1)". */
+  title: ReactNode;
+  /** Number of table columns the heading spans. */
+  colSpan: number;
+  /** Controlled open state. */
+  open?: boolean;
+  /** Initial open state when uncontrolled. Defaults to open. */
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+/**
+ * Collapsible group: a `<tbody>` whose first row is the group heading (a toggle button) and whose other rows
+ * (`children`) are hidden while it is collapsed. Use one per group instead of a single `<tbody>` with group rows.
+ */
+export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(function TableGroup(
+  { title, colSpan, open, defaultOpen = true, onOpenChange, className, children, ...rest },
+  ref,
+) {
+  const [inner, setInner] = useState(defaultOpen);
+  const isOpen = open ?? inner;
+  const toggle = () => {
+    if (open === undefined) setInner(!isOpen);
+    onOpenChange?.(!isOpen);
+  };
+  return (
+    <tbody ref={ref} className={cx('pds-table__section', className)} {...rest}>
+      <tr>
+        <th colSpan={colSpan} className="pds-table__group">
+          <button type="button" className="pds-table__toggle" aria-expanded={isOpen} onClick={toggle}>
+            {title}
+          </button>
+        </th>
+      </tr>
+      {children}
+    </tbody>
   );
 });
 

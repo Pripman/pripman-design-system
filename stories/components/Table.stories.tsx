@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, CardBody, KebabMenu, Table, TableEmptyCell } from '../../src/react';
+import { Badge, Card, CardBody, KebabMenu, Table, TableEmptyCell, TableGroup } from '../../src/react';
 import { html } from '../html';
 
 const meta = {
@@ -96,6 +96,37 @@ export const Grouped: Story = {
             <tr><td className="pds-table__num">19</td><td>Dark theme polish</td><td><Badge tone="warning">Working</Badge></td></tr>
             <tr><td className="pds-table__num">20</td><td>Docs</td><td><Badge tone="danger">Blocked</Badge></td></tr>
           </tbody>
+        </Table>
+      </CardBody>
+    </Card>
+  ),
+};
+
+export const CollapsibleGroups: Story = {
+  name: 'Collapsible groups',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading is a toggle button; the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true">` in the heading cell and flip `aria-expanded` on click.',
+      },
+    },
+  },
+  render: () => (
+    <Card>
+      <CardBody>
+        <Table hover>
+          <Cols />
+          <thead>
+            <tr><th>#</th><th>Title</th><th>Status</th></tr>
+          </thead>
+          <TableGroup title="Pull requests (1)" colSpan={3}>
+            <tr><td className="pds-table__num">18</td><td>Add table component</td><td><Badge tone="info">Review</Badge></td></tr>
+          </TableGroup>
+          <TableGroup title="Issues (2)" colSpan={3} defaultOpen={false}>
+            <tr><td className="pds-table__num">19</td><td>Dark theme polish</td><td><Badge tone="warning">Working</Badge></td></tr>
+            <tr><td className="pds-table__num">20</td><td>Docs</td><td><Badge tone="danger">Blocked</Badge></td></tr>
+          </TableGroup>
         </Table>
       </CardBody>
     </Card>
