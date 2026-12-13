@@ -81,6 +81,14 @@ export const PanelDividers: Story = {
 };
 
 export const Grouped: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A group row (`<th colSpan={n} className="pds-table__group">`) puts its title on a line across the table, and the table outline bends into the line at both ends, like the column dividers. For groups that can be collapsed, see "Collapsible groups".',
+      },
+    },
+  },
   render: () => (
     <Card>
       <CardBody>
@@ -108,7 +116,7 @@ export const CollapsibleGroups: Story = {
     docs: {
       description: {
         story:
-          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading is a toggle button; the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true">` in the heading cell and flip `aria-expanded` on click.',
+          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading looks like an accordion: the title sits on a line across the table with a chevron bar below it (up when open, down when collapsed), and the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true"><span class="pds-table__toggle-title">Title</span></button>` in the heading cell and flip `aria-expanded` on click.',
       },
     },
   },
