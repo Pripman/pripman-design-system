@@ -81,6 +81,14 @@ export const PanelDividers: Story = {
 };
 
 export const Grouped: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A group row (`<th colSpan={n} className="pds-table__group">`) puts its title on a line across the table, and the table outline bends into the line at both ends, like the column dividers. For groups that can be collapsed, see "Collapsible groups".',
+      },
+    },
+  },
   render: () => (
     <Card>
       <CardBody>
@@ -108,24 +116,36 @@ export const CollapsibleGroups: Story = {
     docs: {
       description: {
         story:
-          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading is a toggle button; the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true">` in the heading cell and flip `aria-expanded` on click.',
+          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading looks like an accordion: the title sits on a line across the table with a chevron bar below it (up when open, down when collapsed), and the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. The table uses `stack`, so it turns into panels on narrow screens and collapsing works there too. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true"><span class="pds-table__toggle-title">Title</span></button>` in the heading cell and flip `aria-expanded` on click.',
       },
     },
   },
   render: () => (
     <Card>
       <CardBody>
-        <Table hover>
+        <Table stack hover>
           <Cols />
           <thead>
             <tr><th>#</th><th>Title</th><th>Status</th></tr>
           </thead>
           <TableGroup title="Pull requests (1)" colSpan={3}>
-            <tr><td className="pds-table__num">18</td><td>Add table component</td><td><Badge tone="info">Review</Badge></td></tr>
+            <tr>
+              <td className="pds-table__num" data-label="#">18</td>
+              <td className="pds-table__title" data-label="Title">Add table component</td>
+              <td data-label="Status"><Badge tone="info">Review</Badge></td>
+            </tr>
           </TableGroup>
           <TableGroup title="Issues (2)" colSpan={3} defaultOpen={false}>
-            <tr><td className="pds-table__num">19</td><td>Dark theme polish</td><td><Badge tone="warning">Working</Badge></td></tr>
-            <tr><td className="pds-table__num">20</td><td>Docs</td><td><Badge tone="danger">Blocked</Badge></td></tr>
+            <tr>
+              <td className="pds-table__num" data-label="#">19</td>
+              <td className="pds-table__title" data-label="Title">Dark theme polish</td>
+              <td data-label="Status"><Badge tone="warning">Working</Badge></td>
+            </tr>
+            <tr>
+              <td className="pds-table__num" data-label="#">20</td>
+              <td className="pds-table__title" data-label="Title">Docs</td>
+              <td data-label="Status"><Badge tone="danger">Blocked</Badge></td>
+            </tr>
           </TableGroup>
         </Table>
       </CardBody>

@@ -74,28 +74,89 @@
 
 .pds-table .pds-badge { white-space: nowrap; }
 
-/* Full-width group row, e.g. "Pull requests (1)". */
-.pds-table__group,
+/* Group row, e.g. "Pull requests (1)": the title sits on a line across the table, like an accordion
+   heading, and the table's side outline bends into the line at both ends (╰╭ / ╯╮, like the column
+   dividers). A plain row needs no extra markup: <tr><th colspan="3" class="pds-table__group">Title</th></tr>. */
 .pds-table th.pds-table__group,
 .pds-table td.pds-table__group {
-  background: var(--pds-color-surface-sunken);
+  --_line: var(--pds-table-line, var(--pds-color-fg-muted));
+  --_surface: var(--pds-table-surface, var(--pds-color-canvas));
+  --_joint: calc(6px + var(--_w)); /* 6px radius + the line */
+  --_edge: calc(var(--_joint) - var(--_w)); /* where the joint arcs end and the line starts */
+  --_arc: transparent calc(var(--_joint) - var(--_w) - 0.5px), var(--_line) calc(var(--_joint) - var(--_w)),
+    var(--_line) calc(var(--_joint) - 0.5px), transparent var(--_joint);
+  position: relative;
+  background: linear-gradient(var(--_line), var(--_line)) left var(--_edge) top calc(var(--pds-space-3) - var(--_w) / 2) /
+    calc(100% - 2 * var(--_edge)) var(--_w) no-repeat;
   color: var(--pds-table-fg, var(--pds-color-fg));
 }
 
+/* Plain text title: like the column names, line-height 0 centres the text on the line and ::first-line
+   paints the surface colour behind just the text, so it cuts the line. A small gap on each side. */
+.pds-table th.pds-table__group:not(:has(> .pds-table__toggle)),
+.pds-table td.pds-table__group:not(:has(> .pds-table__toggle)) {
+  padding: var(--pds-space-3) 0;
+  text-indent: calc(var(--pds-space-2) + 0.25em);
+  line-height: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  background-image:
+    linear-gradient(var(--_surface), var(--_surface)),
+    linear-gradient(var(--_line), var(--_line));
+  background-position:
+    left var(--pds-space-2) top 0,
+    left var(--_edge) top calc(var(--pds-space-3) - var(--_w) / 2);
+  background-size:
+    0.25em 100%,
+    calc(100% - 2 * var(--_edge)) var(--_w);
+  background-repeat: no-repeat;
+}
+
+.pds-table th.pds-table__group:not(:has(> .pds-table__toggle))::first-line,
+.pds-table td.pds-table__group:not(:has(> .pds-table__toggle))::first-line {
+  background: var(--_surface);
+}
+
+.pds-table th.pds-table__group:not(:has(> .pds-table__toggle))::after,
+.pds-table td.pds-table__group:not(:has(> .pds-table__toggle))::after { content: '\00a0'; }
+
+/* Joints: the side outline bends into the line from above (╰ ╯) and below (╭ ╮). The joint hides the
+   straight outline for its height and draws the arcs over it. */
+.pds-table .pds-table__group::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--pds-space-3) - var(--_joint) + var(--_w) / 2);
+  left: calc(-1 * var(--_w));
+  right: calc(-1 * var(--_w));
+  height: calc(2 * var(--_joint) - var(--_w));
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 100% 0, var(--_arc)) left top / var(--_joint) var(--_joint) no-repeat,
+    radial-gradient(circle at 100% 100%, var(--_arc)) left bottom / var(--_joint) var(--_joint) no-repeat,
+    radial-gradient(circle at 0 0, var(--_arc)) right top / var(--_joint) var(--_joint) no-repeat,
+    radial-gradient(circle at 0 100%, var(--_arc)) right bottom / var(--_joint) var(--_joint) no-repeat,
+    linear-gradient(var(--_surface), var(--_surface)) left top / var(--_w) 100% no-repeat,
+    linear-gradient(var(--_surface), var(--_surface)) right top / var(--_w) 100% no-repeat;
+}
+
 /* Collapsible group (opt-in): one <tbody class="pds-table__section"> per group. Its first row holds the
-   heading with a <button class="pds-table__toggle" aria-expanded>; while aria-expanded="false" the other
-   rows are hidden. In plain HTML, flip aria-expanded on click; React users get TableGroup. */
+   heading: a <button class="pds-table__toggle" aria-expanded> with the title in a
+   <span class="pds-table__toggle-title">. Same line and joints as a plain group, plus a chevron bar
+   below it. While aria-expanded="false" the other rows are hidden. In plain HTML, flip aria-expanded
+   on click; React users get TableGroup. */
 .pds-table .pds-table__group:has(> .pds-table__toggle) { padding: 0; }
 
+.pds-table .pds-table__group:has(> .pds-table__toggle:hover) { --_line: var(--pds-table-fg, var(--pds-color-fg)); }
+.pds-table .pds-table__group:has(> .pds-table__toggle:focus-visible) { --_line: var(--pds-color-focus); }
+
 .pds-table__toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--pds-space-2);
+  --_bar: 1.75rem; /* height of the chevron bar */
+  position: relative;
+  display: block;
   width: 100%;
   margin: 0;
-  padding: var(--pds-space-2) var(--pds-space-3);
+  padding: var(--pds-space-3) var(--pds-space-2) var(--pds-space-2);
   border: 0;
-  border-radius: inherit;
   background: none;
   color: inherit;
   font: inherit;
@@ -105,37 +166,59 @@
   cursor: pointer;
 }
 
-.pds-table--compact .pds-table__toggle { padding: var(--pds-space-1) var(--pds-space-2); }
+.pds-table__toggle:focus-visible { outline: none; }
 
-.pds-table__toggle:focus-visible {
-  outline: 2px solid var(--pds-color-focus);
-  outline-offset: -2px;
+.pds-table__toggle-title {
+  position: absolute;
+  top: var(--pds-space-3);
+  left: var(--pds-space-2);
+  max-width: calc(100% - 2 * var(--pds-space-2));
+  translate: 0 -50%;
+  padding: 0 0.25em;
+  background: var(--pds-table-surface, var(--pds-color-canvas));
+  color: var(--pds-table-fg, var(--pds-color-fg));
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
-/* Chevron: points down when open, right when collapsed. */
-.pds-table__toggle::before {
+/* Chevron bar: up when open... */
+.pds-table__toggle::after {
   content: '';
-  flex: none;
-  width: 1rem;
-  height: 0.75rem;
-  background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
+  display: block;
+  height: var(--_bar);
+  margin-top: calc(var(--_w) + var(--pds-space-1));
+  border-radius: var(--pds-radius-sm);
+  background-color: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
+  background-image: conic-gradient(from 135deg at 50% 0%, currentColor 90deg, transparent 0);
   background-position: 50% 50%;
   background-size: 0.7rem 0.35rem;
   background-repeat: no-repeat;
-  transition: rotate var(--pds-duration-fast) var(--pds-easing-standard);
+  transition: background-color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
-.pds-table__toggle[aria-expanded='false']::before { rotate: -90deg; }
+/* ...down when collapsed (same chevrons as the accordion). */
+.pds-table__toggle[aria-expanded='false']::after {
+  background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
+}
+
+.pds-table__toggle:hover::after { background-color: color-mix(in srgb, var(--pds-color-fg) 12%, transparent); }
+.pds-table__toggle:focus-visible > .pds-table__toggle-title { color: var(--pds-color-focus); }
+.pds-table__toggle:focus-visible::after {
+  outline: 2px solid var(--pds-color-focus);
+  outline-offset: 0;
+}
 
 .pds-table .pds-table__section:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:not(:first-child) {
   display: none;
 }
 
-/* A collapsed last group ends on its heading row: no separator, rounded bottom corners. */
+/* A collapsed last group ends on its heading row: no separator line below it. */
 .pds-table tbody.pds-table__section:last-child:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:first-child > .pds-table__group {
   border-bottom: 0;
-  border-bottom-left-radius: calc(var(--pds-table-radius) - var(--_w));
-  border-bottom-right-radius: calc(var(--pds-table-radius) - var(--_w));
 }
 
 /* Narrow, non-wrapping cell for ids / numbers. */
@@ -305,7 +388,8 @@
   .pds-table--stack colgroup { display: none; }
 
   /* No divider joints in the stacked layout. */
-  .pds-table--stack tbody td::after { content: none !important; }
+  .pds-table--stack tbody td::after,
+  .pds-table--stack tbody th.pds-table__group::before { content: none !important; }
 
   .pds-table--stack tbody {
     display: flex;
@@ -383,7 +467,8 @@
     background: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
   }
 
-  /* Group rows become plain headings between the panels. */
+  /* Group rows become headings between the panels: the same title-on-a-line, without the side joints
+     (there is no table outline to bend). */
   .pds-table--stack tbody tr:has(> .pds-table__group) {
     padding: 0;
     gap: 0;
@@ -394,14 +479,91 @@
   .pds-table--stack tbody tr:has(> .pds-table__group) + tr { margin-top: var(--pds-space-1); }
 
   .pds-table--stack tbody tr > .pds-table__group {
+    --_edge: 0px;
     flex: 1 1 100%;
-    padding: 0;
-    background: none;
-    font-size: var(--pds-font-size-xs);
-    color: var(--pds-table-fg-muted, var(--pds-color-fg-muted));
   }
 
-  .pds-table--stack tbody tr > .pds-table__group > .pds-table__toggle { padding: 0; gap: var(--pds-space-1); }
+  /* Collapsible groups stay accordions: the group draws its own frame (sides, bottom and the title
+     line, with rounded corners) and the stacked panels sit on top of its sides, so in the gaps
+     between panels the frame's side lines keep running. */
+  .pds-table--stack tbody.pds-table__section {
+    position: relative;
+    padding-top: 0;
+  }
+
+  .pds-table--stack tbody.pds-table__section::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--pds-space-3) - var(--_w) / 2);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: var(--_w) solid var(--pds-table-line, var(--pds-color-fg-muted));
+    border-radius: var(--pds-table-radius);
+    pointer-events: none;
+    transition: border-color var(--pds-duration-fast) var(--pds-easing-standard);
+  }
+
+  .pds-table--stack tbody.pds-table__section:has(> tr:first-child .pds-table__toggle:hover)::before {
+    border-color: var(--pds-table-fg, var(--pds-color-fg));
+  }
+
+  .pds-table--stack tbody.pds-table__section:has(> tr:first-child .pds-table__toggle:focus-visible)::before {
+    border-color: var(--pds-color-focus);
+  }
+
+  /* The frame's top edge is the title line, so the heading cell draws none. */
+  .pds-table--stack tbody.pds-table__section > tr:first-child > .pds-table__group { background: none; }
+
+  /* Plain groups share one <tbody>, so there is no single box to frame: every row draws its own piece of
+     the frame instead (under its panel): the heading row the top corners and title line, each row its
+     side lines running on through the gap to the next row, and the last row of a group the bottom. */
+  .pds-table--stack tbody:not(.pds-table__section) > tr {
+    --_gl: var(--pds-table-line, var(--pds-color-fg-muted));
+    --_gap: var(--pds-space-4);
+    --_bw: var(--_w); /* the row's own border; the frame piece sits exactly on it */
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group) {
+    --_gap: calc(var(--pds-space-4) + var(--pds-space-1)); /* the heading row's margin-top on the next row */
+    --_bw: 0px;
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--_bw));
+    border: 0 solid var(--_gl);
+    border-inline-width: var(--_w);
+    pointer-events: none;
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr:has(+ tr > td:not(.pds-table__group))::before {
+    bottom: calc(-1 * (var(--_gap) + var(--_bw)));
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr:not(:has(+ tr > td:not(.pds-table__group)))::before {
+    border-bottom-width: var(--_w);
+    border-radius: 0 0 var(--pds-table-radius) var(--pds-table-radius);
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group)::before {
+    top: calc(var(--pds-space-3) - var(--_w) / 2);
+    border-top-width: var(--_w);
+    border-radius: var(--pds-table-radius) var(--pds-table-radius) 0 0;
+  }
+
+  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group):not(:has(+ tr > td:not(.pds-table__group)))::before {
+    border-radius: var(--pds-table-radius);
+  }
+
+  /* The frame's top edge is the title line: the heading cell keeps only the gap in front of the title. */
+  .pds-table--stack tbody:not(.pds-table__section) > tr > th.pds-table__group {
+    background-image: linear-gradient(var(--_surface), var(--_surface));
+    background-position: left var(--pds-space-2) top 0;
+    background-size: 0.25em 100%;
+    background-repeat: no-repeat;
+  }
 
   /* Actions: a kebab-only last cell is pinned to the panel's top-right corner. */
   .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) {

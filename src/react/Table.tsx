@@ -75,7 +75,7 @@ export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(f
       <tr>
         <th colSpan={colSpan} className="pds-table__group">
           <button type="button" className="pds-table__toggle" aria-expanded={isOpen} onClick={toggle}>
-            {title}
+            <span className="pds-table__toggle-title">{title}</span>
           </button>
         </th>
       </tr>

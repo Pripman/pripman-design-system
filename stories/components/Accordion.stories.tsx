@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A collapsible panel built on the native `<details>`. The title and chevron sit in the top line, like the column names of a `Table` and the labels of fields, and the outline grows around the content when it opens. The title cuts the line with `--pds-table-surface`, which `Card`, its variants and `Dialog` set for you. Give several accordions the same `name` to let only one be open at a time.',
+          'A collapsible panel built on the native `<details>`. The title sits in the top line, like the column names of a `Table` and the labels of fields, with a full-width chevron bar below it (down when closed, up when open), and the outline grows around the content when it opens. The title cuts the line with `--pds-table-surface`, which `Card`, its variants and `Dialog` set for you. Give several accordions the same `name` to let only one be open at a time.',
       },
     },
   },
