@@ -190,7 +190,7 @@
   content: '';
   display: block;
   height: var(--_bar);
-  margin-top: calc(var(--_w) + var(--pds-space-1));
+  margin-top: calc(var(--_w) / 2 + var(--pds-space-2)); /* bar sits one line width + space-2 under the line, like the accordion */
   border-radius: var(--pds-radius-sm);
   background-color: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
   background-image: conic-gradient(from 135deg at 50% 0%, currentColor 90deg, transparent 0);
@@ -476,7 +476,47 @@
     border-radius: 0;
   }
 
-  .pds-table--stack tbody tr:has(> .pds-table__group) + tr { margin-top: var(--pds-space-1); }
+  .pds-table--stack tbody tr:has(> .pds-table__group) + tr { margin-top: 0; }
+
+  /* Items inside a group are not panels of their own: no border or radius, just a line between them,
+     like the rows of the non-stacked table. The group's own frame surrounds them. */
+  .pds-table--stack tbody:has(> tr > .pds-table__group) { gap: 0; }
+
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr + tr:has(> .pds-table__group) { margin-top: var(--pds-space-4); }
+
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr:not(:has(> .pds-table__group)) {
+    padding: var(--pds-space-3) calc(var(--pds-space-3) + var(--_w));
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* The last item of a group sits on the frame's bottom line. */
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr:not(:has(> .pds-table__group)):not(:has(+ tr > td:not(.pds-table__group))) {
+    padding-bottom: calc(var(--pds-space-3) + var(--_w));
+  }
+
+  /* Separator line between two items, inside the frame's sides. */
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr:not(:has(> .pds-table__group)) + tr:not(:has(> .pds-table__group))::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--_w);
+    right: var(--_w);
+    border-top: 1px solid var(--pds-table-border, var(--pds-color-border));
+    pointer-events: none;
+  }
+
+  /* No top line to sit on: the item's title is an ordinary heading inside it. */
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr > .pds-table__title,
+  .pds-table--stack tbody:has(> tr > .pds-table__group) > tr > .pds-table__title[data-label] {
+    position: static;
+    order: -1;
+    flex: 1 1 100%;
+    max-width: none;
+    padding: 0;
+    transform: none;
+    background: none;
+  }
 
   .pds-table--stack tbody tr > .pds-table__group {
     --_edge: 0px;
@@ -512,6 +552,17 @@
     border-color: var(--pds-color-focus);
   }
 
+  /* The frame's border sits inside the tbody box, so inset the toggle by its width to keep the same
+     spacing around the chevron bar (and the title) as the accordion. */
+  .pds-table--stack tbody.pds-table__section .pds-table__toggle {
+    padding: var(--pds-space-3) calc(var(--pds-space-2) + var(--_w)) calc(var(--pds-space-2) + var(--_w));
+  }
+
+  .pds-table--stack tbody.pds-table__section .pds-table__toggle-title {
+    left: calc(var(--pds-space-2) + var(--_w));
+    max-width: calc(100% - 2 * (var(--pds-space-2) + var(--_w)));
+  }
+
   /* The frame's top edge is the title line, so the heading cell draws none. */
   .pds-table--stack tbody.pds-table__section > tr:first-child > .pds-table__group { background: none; }
 
@@ -525,7 +576,13 @@
   }
 
   .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group) {
-    --_gap: calc(var(--pds-space-4) + var(--pds-space-1)); /* the heading row's margin-top on the next row */
+    --_gap: 0px; /* the heading row's margin-top on the next row */
+    --_bw: 0px;
+  }
+
+  /* Items have no border of their own and touch each other: the frame runs straight on. */
+  .pds-table--stack tbody:not(.pds-table__section) > tr:not(:has(> .pds-table__group)) {
+    --_gap: 0px;
     --_bw: 0px;
   }
 
