@@ -15,7 +15,7 @@ One package, three layers, one source of truth (the design tokens):
 | `@pripman/design-system/tokens.json` | Flat token list with metadata |
 | `@pripman/design-system/react` | React components (React 18+, ESM + CJS, typed, `"use client"`) |
 
-Storybook showcase: `http://<server>:8075` (the `design-system` service in the omv-docker stack).
+Storybook showcase: `http://<server>:8075` (the `design-system` service in the pripman-server stack).
 
 ## Usage
 
