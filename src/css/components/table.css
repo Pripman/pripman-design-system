@@ -221,8 +221,9 @@
   display: none;
 }
 
-/* A collapsed last group ends on its heading row: no separator line below it. */
-.pds-table tbody.pds-table__section:last-child:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:first-child > .pds-table__group {
+/* A collapsed group ends on its heading row: no separator line below it (the next group's line, or the
+   table's bottom edge, follows right after). */
+.pds-table tbody.pds-table__section:has(> tr:first-child > .pds-table__group > .pds-table__toggle[aria-expanded='false']) > tr:first-child > .pds-table__group {
   border-bottom: 0;
 }
 
@@ -232,6 +233,24 @@
    on top of the whole table. */
 .pds-table:has(> .pds-table__section > tr.pds-table__head) > thead { display: none; }
 .pds-table:has(> .pds-table__section > tr.pds-table__head) { margin-top: 0; }
+
+/* Without the <thead> the first group's title line is the table's top edge: drop the outline's own top
+   edge and let that line's joint draw only the lower arcs (╭ ╮), covering the sides above it. */
+.pds-table:has(> .pds-table__section > tr.pds-table__head) {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.pds-table:has(> .pds-table__section > tr.pds-table__head) > tbody:first-of-type > tr:first-child > .pds-table__group::before {
+  top: 0;
+  height: calc(var(--pds-space-3) + var(--_joint) - var(--_w) / 2);
+  background:
+    radial-gradient(circle at 100% 100%, var(--_arc)) left bottom / var(--_joint) var(--_joint) no-repeat,
+    radial-gradient(circle at 0 100%, var(--_arc)) right bottom / var(--_joint) var(--_joint) no-repeat,
+    linear-gradient(var(--_surface), var(--_surface)) left top / var(--_w) 100% no-repeat,
+    linear-gradient(var(--_surface), var(--_surface)) right top / var(--_w) 100% no-repeat;
+}
 
 .pds-table tr.pds-table__head > th {
   padding-block: var(--pds-space-1);
