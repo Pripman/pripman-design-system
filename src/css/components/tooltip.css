@@ -1,0 +1,35 @@
+/* Click- or hover-triggered popup anchored to its trigger. */
+.pds-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.pds-tooltip__content {
+  position: absolute;
+  top: calc(100% + var(--pds-space-2));
+  right: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2rem));
+  padding: var(--pds-space-2) var(--pds-space-3);
+  border: 1px solid var(--pds-color-border);
+  border-radius: var(--pds-radius-md);
+  background: var(--pds-color-surface-raised);
+  color: var(--pds-color-fg);
+  font-size: var(--pds-font-size-sm);
+  box-shadow: var(--pds-shadow-md);
+}
+
+.pds-tooltip__content[hidden] { display: none; }
+.pds-tooltip--start .pds-tooltip__content { right: auto; left: 0; }
+.pds-tooltip--up .pds-tooltip__content { top: auto; bottom: calc(100% + var(--pds-space-2)); }
+
+/* No panel: the content (e.g. a DigitalDisplay) brings its own surface and shadow. */
+.pds-tooltip--plain .pds-tooltip__content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pds-tooltip--plain .pds-digital { box-shadow: var(--pds-shadow-md), var(--pds-shadow-inset); }

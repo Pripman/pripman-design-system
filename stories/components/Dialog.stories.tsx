@@ -69,3 +69,25 @@ export const PlainHTML: Story = {
   </div>
 </dialog>`),
 };
+
+function FullscreenDemo({ fullscreen, label }: { fullscreen: boolean | 'small'; label: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="primary" onClick={() => setOpen(true)}>
+        {label}
+      </Button>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Filter" fullscreen={fullscreen}>
+        <Switch label="Show weaker matches" />
+      </Dialog>
+    </>
+  );
+}
+
+export const Fullscreen: Story = {
+  render: () => <FullscreenDemo fullscreen label="Open fullscreen" />,
+};
+
+export const FullscreenOnSmallScreens: Story = {
+  render: () => <FullscreenDemo fullscreen="small" label="Open (fullscreen on phones)" />,
+};
