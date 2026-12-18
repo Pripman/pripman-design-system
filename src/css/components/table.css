@@ -470,6 +470,7 @@
     position: absolute;
     top: 0;
     left: var(--pds-space-2);
+    min-width: 0; /* not the actions column's 6rem: the title only cuts the line as far as its text goes */
     max-width: calc(100% - 2 * var(--pds-space-2));
     padding: 0 var(--pds-space-1);
     transform: translateY(calc(-50% - var(--_w) / 2));
@@ -610,24 +611,24 @@
   /* Plain groups share one <tbody>, so there is no single box to frame: every row draws its own piece of
      the frame instead (under its panel): the heading row the top corners and title line, each row its
      side lines running on through the gap to the next row, and the last row of a group the bottom. */
-  .pds-table--stack tbody:not(.pds-table__section) > tr {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr {
     --_gl: var(--pds-table-line, var(--pds-color-fg-muted));
     --_gap: var(--pds-space-4);
     --_bw: var(--_w); /* the row's own border; the frame piece sits exactly on it */
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group) {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:has(> .pds-table__group) {
     --_gap: 0px; /* the heading row's margin-top on the next row */
     --_bw: 0px;
   }
 
   /* Items have no border of their own and touch each other: the frame runs straight on. */
-  .pds-table--stack tbody:not(.pds-table__section) > tr:not(:has(> .pds-table__group)) {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:not(:has(> .pds-table__group)) {
     --_gap: 0px;
     --_bw: 0px;
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr::before {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr::before {
     content: '';
     position: absolute;
     inset: calc(-1 * var(--_bw));
@@ -636,27 +637,27 @@
     pointer-events: none;
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr:has(+ tr > td:not(.pds-table__group))::before {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:has(+ tr > td:not(.pds-table__group))::before {
     bottom: calc(-1 * (var(--_gap) + var(--_bw)));
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr:not(:has(+ tr > td:not(.pds-table__group)))::before {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:not(:has(+ tr > td:not(.pds-table__group)))::before {
     border-bottom-width: var(--_w);
     border-radius: 0 0 var(--pds-table-radius) var(--pds-table-radius);
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group)::before {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:has(> .pds-table__group)::before {
     top: calc(var(--pds-space-3) - var(--_w) / 2);
     border-top-width: var(--_w);
     border-radius: var(--pds-table-radius) var(--pds-table-radius) 0 0;
   }
 
-  .pds-table--stack tbody:not(.pds-table__section) > tr:has(> .pds-table__group):not(:has(+ tr > td:not(.pds-table__group)))::before {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr:has(> .pds-table__group):not(:has(+ tr > td:not(.pds-table__group)))::before {
     border-radius: var(--pds-table-radius);
   }
 
   /* The frame's top edge is the title line: the heading cell keeps only the gap in front of the title. */
-  .pds-table--stack tbody:not(.pds-table__section) > tr > th.pds-table__group {
+  .pds-table--stack tbody:not(.pds-table__section):has(> tr > .pds-table__group) > tr > th.pds-table__group {
     background-image: linear-gradient(var(--_surface), var(--_surface));
     background-position: left var(--pds-space-2) top 0;
     background-size: 0.25em 100%;
@@ -666,6 +667,8 @@
   /* Actions: a kebab-only last cell is pinned to the panel's top-right corner. */
   .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) {
     padding-right: calc(var(--pds-size-control-md) + var(--pds-space-3));
+    /* The title and kebab are both out of flow: a row with nothing else must still be tall enough for the kebab. */
+    min-height: calc(var(--pds-size-control-md) + 2 * var(--pds-space-1));
   }
 
   .pds-table--stack.pds-table--actions tbody tr:has(> td:last-child > .pds-kebab:only-child) > .pds-table__title {
