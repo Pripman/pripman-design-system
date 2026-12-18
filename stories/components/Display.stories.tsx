@@ -6,7 +6,7 @@ const meta = {
   title: 'Components/Badge & DigitalDisplay',
   component: DigitalDisplay,
   args: { value: '120.0', label: 'BPM', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] } },
 } satisfies Meta<typeof DigitalDisplay>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -16,6 +16,7 @@ export const DigitalDisplayPlayground: Story = { name: 'DigitalDisplay' };
 export const DisplaySizes: Story = {
   render: () => (
     <Stack direction="row" gap="4" align="end">
+      <DigitalDisplay size="xs" value="33,00 kr" />
       <DigitalDisplay size="sm" value="4/4" label="Meter" />
       <DigitalDisplay value="00:42.17" label="Time" />
       <DigitalDisplay size="lg" value="128" label="BPM" />

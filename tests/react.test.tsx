@@ -189,6 +189,8 @@ describe('Badge, DigitalDisplay, Stack', () => {
     );
     expect(screen.getByText('Paid')).toHaveClass('pds-badge', 'pds-badge--success');
     expect(screen.getByText('120.0').parentElement).toHaveClass('pds-digital', 'pds-digital--lg');
+    render(<DigitalDisplay value="33,00 kr" size="xs" />);
+    expect(screen.getByText('33,00 kr').parentElement).toHaveClass('pds-digital--xs');
     const stack = screen.getByTestId('stack');
     expect(stack).toHaveClass('pds-stack', 'pds-stack--row');
     expect(stack.style.getPropertyValue('--pds-stack-gap')).toBe('var(--pds-space-2)');
