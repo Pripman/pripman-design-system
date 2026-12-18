@@ -153,6 +153,44 @@ export const CollapsibleGroups: Story = {
   ),
 };
 
+export const BadgeGroups: Story = {
+  name: 'Badge group titles',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `badge` (and optionally `badgeTone`) to `TableGroup` to render the start of the heading as a badge. `title` is appended after it as plain text.',
+      },
+    },
+  },
+  render: () => (
+    <Card>
+      <CardBody>
+        <Table stack hover>
+          <Cols />
+          <thead>
+            <tr><th>#</th><th>Title</th><th>Status</th></tr>
+          </thead>
+          <TableGroup badge="Review" badgeTone="info" title="1 pull request" colSpan={3}>
+            <tr>
+              <td className="pds-table__num" data-label="#">18</td>
+              <td className="pds-table__title" data-label="Title">Add table component</td>
+              <td data-label="Status"><Badge tone="info">Review</Badge></td>
+            </tr>
+          </TableGroup>
+          <TableGroup badge="Blocked" badgeTone="danger" colSpan={3} defaultOpen={false}>
+            <tr>
+              <td className="pds-table__num" data-label="#">20</td>
+              <td className="pds-table__title" data-label="Title">Docs</td>
+              <td data-label="Status"><Badge tone="danger">Blocked</Badge></td>
+            </tr>
+          </TableGroup>
+        </Table>
+      </CardBody>
+    </Card>
+  ),
+};
+
 export const Overflow: Story = {
   render: () => (
     <Card>
