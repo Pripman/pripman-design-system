@@ -1,0 +1,11 @@
+.pds-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke-width: 2;
+}
+
+.pds-icon.pds-icon--sm { width: 1rem; height: 1rem; }
+.pds-icon.pds-icon--md { width: 1.25rem; height: 1.25rem; }
+.pds-icon.pds-icon--lg { width: 1.5rem; height: 1.5rem; }
+.pds-icon.pds-icon--bold { stroke-width: 2.75; }

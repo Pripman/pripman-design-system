@@ -19,6 +19,8 @@ export {
 } from './ContentSwitcher';
 export { Tabs, type TabsProps, type TabItem } from './Tabs';
 export { Table, TableEmptyCell, TableGroup, type TableProps, type TableGroupProps } from './Table';
+export { Icon, iconNames, type IconProps, type IconName, type IconSize } from './Icon';
+export { Tooltip, type TooltipProps } from './Tooltip';
 export { Spinner, type SpinnerProps, type SpinnerSize } from './Spinner';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { DigitalDisplay, type DigitalDisplayProps } from './DigitalDisplay';

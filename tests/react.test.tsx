@@ -11,6 +11,8 @@ import {
   ContentSwitcher,
   Dialog,
   DigitalDisplay,
+  Icon,
+  Tooltip,
   KebabMenu,
   Select,
   Spinner,
@@ -403,5 +405,58 @@ describe('Accordion', () => {
     const details = container.querySelector('details')!;
     expect(details).toHaveAttribute('open');
     expect(details).toHaveAttribute('name', 'group');
+  });
+});
+
+describe('Icon', () => {
+  it('is decorative by default and named when given a label', () => {
+    const { container, rerender } = render(<Icon name="filter" size="lg" bold />);
+    const svg = container.querySelector('svg')!;
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    expect(svg).toHaveClass('pds-icon', 'pds-icon--lg', 'pds-icon--bold');
+    rerender(<Icon name="info" label="Info" />);
+    expect(screen.getByRole('img', { name: 'Info' })).toBeInTheDocument();
+  });
+});
+
+describe('Tooltip', () => {
+  it('toggles on click, closes on Esc and on an outside press', () => {
+    render(
+      <>
+        <Tooltip content="Last updated">
+          <button type="button">Trigger</button>
+        </Tooltip>
+        <p>Outside</p>
+      </>,
+    );
+    const tip = () => screen.getByText('Last updated');
+    expect(tip()).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger' }));
+    expect(tip()).toBeVisible();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(tip()).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger' }));
+    fireEvent.mouseDown(screen.getByText('Outside'));
+    expect(tip()).not.toBeVisible();
+  });
+
+  it('shows on hover in hover mode', () => {
+    render(
+      <Tooltip content="Hint" trigger="hover">
+        <button type="button">Trigger</button>
+      </Tooltip>,
+    );
+    fireEvent.mouseEnter(screen.getByRole('button', { name: 'Trigger' }).parentElement!);
+    expect(screen.getByRole('tooltip')).toBeVisible();
+  });
+});
+
+describe('Dialog fullscreen', () => {
+  it('adds the fullscreen classes', () => {
+    const { container, rerender } = render(<Dialog open={false} title="T" onClose={() => {}} fullscreen />);
+    expect(container.querySelector('dialog')).toHaveClass('pds-dialog--fullscreen');
+    rerender(<Dialog open={false} title="T" onClose={() => {}} fullscreen="small" />);
+    expect(container.querySelector('dialog')).toHaveClass('pds-dialog--fullscreen-small');
+    expect(container.querySelector('dialog')).not.toHaveClass('pds-dialog--fullscreen');
   });
 });

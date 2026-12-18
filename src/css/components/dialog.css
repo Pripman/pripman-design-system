@@ -66,3 +66,26 @@
   padding: var(--pds-space-4) var(--pds-space-5);
   border-top: 1px solid var(--pds-color-border);
 }
+
+/* Fullscreen: always (--fullscreen) or only on small screens (--fullscreen-small). */
+.pds-dialog--fullscreen {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 40rem) {
+  .pds-dialog--fullscreen-small {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
