@@ -226,6 +226,19 @@
   border-bottom: 0;
 }
 
+/* Column names inside a collapsible group (opt-in): <tr class="pds-table__head"> right after the heading row.
+   It is hidden with the other rows while the group is collapsed. When any group has one, the table's
+   <thead> is hidden: column names above collapsed groups are confusing. Without it the <thead> stays
+   on top of the whole table. */
+.pds-table:has(> .pds-table__section > tr.pds-table__head) > thead { display: none; }
+.pds-table:has(> .pds-table__section > tr.pds-table__head) { margin-top: 0; }
+
+.pds-table tr.pds-table__head > th {
+  padding-block: var(--pds-space-1);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 /* Narrow, non-wrapping cell for ids / numbers. */
 .pds-table .pds-table__num {
   white-space: nowrap;
@@ -527,6 +540,10 @@
     --_edge: 0px;
     flex: 1 1 100%;
   }
+
+  /* Per-group column names are replaced by the data-label on each value. */
+  .pds-table--stack tbody.pds-table__section > tr.pds-table__head { display: none; }
+  .pds-table--stack tbody.pds-table__section > tr.pds-table__head + tr::after { content: none; }
 
   /* Collapsible groups stay accordions: the group draws its own frame (sides, bottom and the title
      line, with rounded corners) and the stacked panels sit on top of its sides, so in the gaps

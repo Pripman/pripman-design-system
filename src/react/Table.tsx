@@ -54,6 +54,12 @@ export interface TableGroupProps extends Omit<HTMLAttributes<HTMLTableSectionEle
   badgeTone?: BadgeTone;
   /** Number of table columns the heading spans. */
   colSpan: number;
+  /**
+   * Column names for this group: the `<th>` cells of a header row shown inside the group, under its heading, and
+   * hidden while it is collapsed. When any group has one, the table's own `<thead>` is hidden, so the column names
+   * never float above collapsed groups. Omit it to keep the `<thead>` on top of the whole table.
+   */
+  head?: ReactNode;
   /** Controlled open state. */
   open?: boolean;
   /** Initial open state when uncontrolled. Defaults to open. */
@@ -66,7 +72,7 @@ export interface TableGroupProps extends Omit<HTMLAttributes<HTMLTableSectionEle
  * (`children`) are hidden while it is collapsed. Use one per group instead of a single `<tbody>` with group rows.
  */
 export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(function TableGroup(
-  { title, badge, badgeTone, colSpan, open, defaultOpen = true, onOpenChange, className, children, ...rest },
+  { title, badge, badgeTone, colSpan, head, open, defaultOpen = true, onOpenChange, className, children, ...rest },
   ref,
 ) {
   const [inner, setInner] = useState(defaultOpen);
@@ -87,6 +93,7 @@ export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(f
           </button>
         </th>
       </tr>
+      {head != null && <tr className="pds-table__head">{head}</tr>}
       {children}
     </tbody>
   );

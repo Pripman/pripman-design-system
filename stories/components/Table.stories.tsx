@@ -9,6 +9,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const Head = (
+  <>
+    <th>#</th>
+    <th>Title</th>
+    <th>Status</th>
+  </>
+);
+
 const Cols = () => (
   <colgroup>
     <col style={{ width: '4rem' }} />
@@ -116,7 +124,7 @@ export const CollapsibleGroups: Story = {
     docs: {
       description: {
         story:
-          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading looks like an accordion: the title sits on a line across the table with a chevron bar below it (up when open, down when collapsed), and the rows inside are hidden while it is collapsed. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. The table uses `stack`, so it turns into panels on narrow screens and collapsing works there too. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true"><span class="pds-table__toggle-title">Title</span></button>` in the heading cell and flip `aria-expanded` on click.',
+          'Use one `TableGroup` (`<tbody class="pds-table__section">`) per group. Its heading looks like an accordion: the title sits on a line across the table with a chevron bar below it (up when open, down when collapsed), and the rows inside are hidden while it is collapsed. Pass the column names as `head` (the `<th>` cells) and they are shown inside each group, under its heading, and hidden while it is collapsed; the table\'s `<thead>` is then hidden, since column names above collapsed groups are confusing. Without `head`, keep the `<thead>` on top of the whole table. Pass `defaultOpen={false}` to start collapsed, or `open` / `onOpenChange` to control it. The table uses `stack`, so it turns into panels on narrow screens and collapsing works there too. In plain HTML, put `<button class="pds-table__toggle" aria-expanded="true"><span class="pds-table__toggle-title">Title</span></button>` in the heading cell and flip `aria-expanded` on click.',
       },
     },
   },
@@ -125,17 +133,14 @@ export const CollapsibleGroups: Story = {
       <CardBody>
         <Table stack hover>
           <Cols />
-          <thead>
-            <tr><th>#</th><th>Title</th><th>Status</th></tr>
-          </thead>
-          <TableGroup title="Pull requests (1)" colSpan={3}>
+          <TableGroup title="Pull requests (1)" colSpan={3} head={Head}>
             <tr>
               <td className="pds-table__num" data-label="#">18</td>
               <td className="pds-table__title" data-label="Title">Add table component</td>
               <td data-label="Status"><Badge tone="info">Review</Badge></td>
             </tr>
           </TableGroup>
-          <TableGroup title="Issues (2)" colSpan={3} defaultOpen={false}>
+          <TableGroup title="Issues (2)" colSpan={3} head={Head} defaultOpen={false}>
             <tr>
               <td className="pds-table__num" data-label="#">19</td>
               <td className="pds-table__title" data-label="Title">Dark theme polish</td>
@@ -168,17 +173,14 @@ export const BadgeGroups: Story = {
       <CardBody>
         <Table stack hover>
           <Cols />
-          <thead>
-            <tr><th>#</th><th>Title</th><th>Status</th></tr>
-          </thead>
-          <TableGroup badge="Review" badgeTone="info" title="1 pull request" colSpan={3}>
+          <TableGroup badge="Review" badgeTone="info" title="1 pull request" colSpan={3} head={Head}>
             <tr>
               <td className="pds-table__num" data-label="#">18</td>
               <td className="pds-table__title" data-label="Title">Add table component</td>
               <td data-label="Status"><Badge tone="info">Review</Badge></td>
             </tr>
           </TableGroup>
-          <TableGroup badge="Blocked" badgeTone="danger" colSpan={3} defaultOpen={false}>
+          <TableGroup badge="Blocked" badgeTone="danger" colSpan={3} head={Head} defaultOpen={false}>
             <tr>
               <td className="pds-table__num" data-label="#">20</td>
               <td className="pds-table__title" data-label="Title">Docs</td>
