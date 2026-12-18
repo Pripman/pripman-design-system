@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   Accordion,
+  AppBar,
   Badge,
   Button,
   Card,
@@ -460,5 +461,17 @@ describe('Dialog fullscreen', () => {
     rerender(<Dialog open={false} title="T" onClose={() => {}} fullscreen="small" />);
     expect(container.querySelector('dialog')).toHaveClass('pds-dialog--fullscreen-small');
     expect(container.querySelector('dialog')).not.toHaveClass('pds-dialog--fullscreen');
+  });
+});
+
+describe('AppBar', () => {
+  it('renders a header with the raised and sticky classes', () => {
+    render(
+      <AppBar sticky>
+        <span>Menu</span>
+      </AppBar>,
+    );
+    const bar = screen.getByRole('banner');
+    expect(bar).toHaveClass('pds-appbar', 'pds-appbar--sticky');
   });
 });

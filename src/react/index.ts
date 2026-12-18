@@ -22,6 +22,7 @@ export { Table, TableEmptyCell, TableGroup, type TableProps, type TableGroupProp
 export { Icon, iconNames, type IconProps, type IconName, type IconSize } from './Icon';
 export { Tooltip, type TooltipProps } from './Tooltip';
 export { Spinner, type SpinnerProps, type SpinnerSize } from './Spinner';
+export { AppBar, type AppBarProps } from './AppBar';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { DigitalDisplay, type DigitalDisplayProps } from './DigitalDisplay';
 export { Stack, type StackProps, type SpaceToken } from './Stack';

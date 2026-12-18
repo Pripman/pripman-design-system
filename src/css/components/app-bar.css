@@ -1,0 +1,18 @@
+/* Top bar that sits above the page content, lifted by a shadow (e.g. holds a ContentSwitcher). */
+.pds-appbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pds-space-3);
+  padding: var(--pds-space-3) var(--pds-space-6);
+  background: var(--pds-color-surface-raised);
+  color: var(--pds-color-fg);
+  box-shadow: var(--pds-shadow-md);
+}
+
+.pds-appbar--sticky {
+  position: sticky;
+  top: 0;
+}
