@@ -27,9 +27,9 @@
   justify-content: space-between;
   gap: var(--pds-space-3);
   padding: var(--pds-space-4) var(--pds-space-5);
-  background-color: var(--pds-color-surface-oak-strong);
-  background-image: var(--pds-texture-oak);
-  color: var(--pds-color-on-oak-strong);
+  background-color: var(--pds-color-surface-sunken);
+  border-bottom: 1px solid var(--pds-color-border);
+  color: var(--pds-color-fg);
 }
 
 .pds-dialog__title {
@@ -52,7 +52,7 @@
   line-height: 1;
   cursor: pointer;
 }
-.pds-dialog__close:hover { background: rgba(255, 255, 255, 0.15); }
+.pds-dialog__close:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
 
 .pds-dialog__body {
   padding: var(--pds-space-5);
