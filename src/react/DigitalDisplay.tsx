@@ -5,10 +5,10 @@ export interface DigitalDisplayProps extends HTMLAttributes<HTMLDivElement> {
   value: ReactNode;
   /** Small caption, e.g. "BPM". */
   label?: ReactNode;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 
-/** Amber-on-wine readout, e.g. tempo or timecode. */
+/** Amber-on-wine readout, e.g. tempo or timecode. `xs` is a compact single-line chip for inline values such as prices. */
 export const DigitalDisplay = forwardRef<HTMLDivElement, DigitalDisplayProps>(function DigitalDisplay(
   { value, label, size = 'md', className, ...rest },
   ref,
