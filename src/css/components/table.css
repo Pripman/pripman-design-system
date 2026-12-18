@@ -185,6 +185,12 @@
   transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
+/* A badge at the start of the title keeps its own look; any text after it stays plain. */
+.pds-table__toggle-title > .pds-badge {
+  margin-inline-end: 0.5em;
+  vertical-align: middle;
+}
+
 /* Chevron bar: up when open... */
 .pds-table__toggle::after {
   content: '';
@@ -192,7 +198,7 @@
   height: var(--_bar);
   margin-top: calc(var(--_w) / 2 + var(--pds-space-2)); /* bar sits one line width + space-2 under the line, like the accordion */
   border-radius: var(--pds-radius-sm);
-  background-color: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
+  background-color: transparent; /* the bar is invisible; only the chevron shows */
   background-image: conic-gradient(from 135deg at 50% 0%, currentColor 90deg, transparent 0);
   background-position: 50% 50%;
   background-size: 0.7rem 0.35rem;
@@ -205,7 +211,6 @@
   background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
 }
 
-.pds-table__toggle:hover::after { background-color: color-mix(in srgb, var(--pds-color-fg) 12%, transparent); }
 .pds-table__toggle:focus-visible > .pds-table__toggle-title { color: var(--pds-color-focus); }
 .pds-table__toggle:focus-visible::after {
   outline: 2px solid var(--pds-color-focus);

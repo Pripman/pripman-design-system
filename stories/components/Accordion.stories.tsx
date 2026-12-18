@@ -29,6 +29,28 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+export const BadgeTitle: Story = {
+  name: 'Badge title',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `badge` (and optionally `badgeTone`) to render the start of the title as a badge. `title` still works and is appended as plain text. In plain HTML, put a `.pds-badge` as the first child of `.pds-accordion__title`.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem', maxWidth: 480 }}>
+      <Accordion badge="Review" badgeTone="info" defaultOpen>
+        <p className="pds-text">Badge only.</p>
+      </Accordion>
+      <Accordion badge="Blocked" badgeTone="danger" title="2 issues">
+        <p className="pds-text">Badge followed by plain text.</p>
+      </Accordion>
+    </div>
+  ),
+};
+
 export const Group: Story = {
   name: 'Group (one open at a time)',
   render: () => (

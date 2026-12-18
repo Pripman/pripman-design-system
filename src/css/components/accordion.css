@@ -55,6 +55,13 @@
   transition: color var(--pds-duration-fast) var(--pds-easing-standard);
 }
 
+/* A badge at the start of the title keeps its own look; any text after it stays plain. */
+.pds-accordion__title > .pds-badge {
+  margin-inline-end: 0.5em;
+  vertical-align: middle;
+  text-transform: none;
+}
+
 /* Chevron bar: a button-like strip across the panel's width, just inside the outline.
    The chevron is centred in it: down when closed, up when open (the bar stays put). */
 .pds-accordion__summary::after {
@@ -63,7 +70,7 @@
   inset: calc(var(--_w) + var(--pds-space-2)) var(--pds-space-2) auto;
   height: var(--_bar);
   border-radius: var(--pds-radius-sm);
-  background-color: color-mix(in srgb, var(--pds-color-fg) 7%, transparent);
+  background-color: transparent; /* the bar is invisible; only the chevron shows */
   background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
   background-position: 50% 50%;
   background-size: 0.7rem 0.35rem;
@@ -74,8 +81,6 @@
 .pds-accordion[open] > .pds-accordion__summary::after {
   background-image: conic-gradient(from 135deg at 50% 0%, currentColor 90deg, transparent 0);
 }
-
-.pds-accordion__summary:hover::after { background-color: color-mix(in srgb, var(--pds-color-fg) 12%, transparent); }
 
 .pds-accordion__summary:focus-visible::after {
   outline: 2px solid var(--pds-color-focus);

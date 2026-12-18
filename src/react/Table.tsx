@@ -6,6 +6,7 @@ import {
   type TableHTMLAttributes,
   type TdHTMLAttributes,
 } from 'react';
+import { Badge, type BadgeTone } from './Badge';
 import { cx } from './cx';
 
 /**
@@ -45,8 +46,12 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
 });
 
 export interface TableGroupProps extends Omit<HTMLAttributes<HTMLTableSectionElement>, 'title'> {
-  /** Group heading, e.g. "Pull requests (1)". */
-  title: ReactNode;
+  /** Group heading, e.g. "Pull requests (1)". With `badge`, this is the plain text after the badge. */
+  title?: ReactNode;
+  /** Renders the start of the heading as a badge, e.g. "Pull requests"; `title` can follow as plain text. */
+  badge?: ReactNode;
+  /** Tone of the `badge`. */
+  badgeTone?: BadgeTone;
   /** Number of table columns the heading spans. */
   colSpan: number;
   /** Controlled open state. */
@@ -61,7 +66,7 @@ export interface TableGroupProps extends Omit<HTMLAttributes<HTMLTableSectionEle
  * (`children`) are hidden while it is collapsed. Use one per group instead of a single `<tbody>` with group rows.
  */
 export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(function TableGroup(
-  { title, colSpan, open, defaultOpen = true, onOpenChange, className, children, ...rest },
+  { title, badge, badgeTone, colSpan, open, defaultOpen = true, onOpenChange, className, children, ...rest },
   ref,
 ) {
   const [inner, setInner] = useState(defaultOpen);
@@ -75,7 +80,10 @@ export const TableGroup = forwardRef<HTMLTableSectionElement, TableGroupProps>(f
       <tr>
         <th colSpan={colSpan} className="pds-table__group">
           <button type="button" className="pds-table__toggle" aria-expanded={isOpen} onClick={toggle}>
-            <span className="pds-table__toggle-title">{title}</span>
+            <span className="pds-table__toggle-title">
+              {badge != null && <Badge tone={badgeTone}>{badge}</Badge>}
+              {title}
+            </span>
           </button>
         </th>
       </tr>
